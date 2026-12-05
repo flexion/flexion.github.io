@@ -88,12 +88,16 @@
     margin-block-start: var(--space-4);
     max-inline-size: 72rem;
   }
-  .home-notes {
+  .home-areas {
+    margin-block-start: var(--space-4);
+    color: var(--color-ink-subtle);
+  }
+  .home-feed {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
   }
-  .home-notes > * {
+  .home-feed > * {
     margin: 0;
   }
   .page-intro {
