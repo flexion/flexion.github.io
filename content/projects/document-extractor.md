@@ -5,7 +5,9 @@ kind: tool
 stage: experiment
 people: [halprin, saquino0827, lrichardson-work, em-herrick, wesley-dean-gsa, samanthannoor, jillcfoley1]
 order: 3
-updated: 2025-06-05
+period:
+  from: 2025-03
+  to: 2025-05
 origin: Document Extractor grew out of Flexion's work for GSA's Public Benefits Studio.
 links:
   - label: flexion/document-extractor

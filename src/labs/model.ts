@@ -11,6 +11,41 @@ export type Kind = (typeof KINDS)[number]
 export const NOTE_STATUSES = ['exploring', 'paused', 'concluded'] as const
 export type NoteStatus = (typeof NOTE_STATUSES)[number]
 
+// A coarse span of months: when the bulk of a piece of work was done.
+export type Period = { from: string; to: string } // YYYY-MM, from <= to
+
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/
+
+// Accepts `period: 2026-11` or `period: { from: 2024-06, to: 2026-04 }`.
+export function parsePeriod(f: Fields, field: string): Period | undefined {
+  const v = f.raw[field]
+  if (v === undefined || v === null) return undefined
+  if (typeof v === 'string') {
+    if (!MONTH_RE.test(v)) f.fail(field, 'must be a month written YYYY-MM, or { from, to }')
+    return { from: v, to: v }
+  }
+  if (typeof v === 'object' && !Array.isArray(v)) {
+    const { from, to } = v as Record<string, unknown>
+    if (typeof from !== 'string' || !MONTH_RE.test(from) || typeof to !== 'string' || !MONTH_RE.test(to)) {
+      f.fail(field, 'needs from and to, each a month written YYYY-MM')
+    }
+    if (from > to) f.fail(field, 'from must not be after to')
+    return { from, to }
+  }
+  f.fail(field, 'must be a month written YYYY-MM, or { from, to }')
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+// "November 2026", "March–May 2025", or "2024–2026".
+export function formatPeriod(p: Period): string {
+  const [fy, fm] = p.from.split('-').map(Number)
+  const [ty, tm] = p.to.split('-').map(Number)
+  if (p.from === p.to) return `${MONTHS[fm - 1]} ${fy}`
+  if (fy === ty) return `${MONTHS[fm - 1]}–${MONTHS[tm - 1]} ${fy}`
+  return `${fy}–${ty}`
+}
+
 export type LabLink = { label: string; url: string; kind: 'demo' | 'repo' | 'case-study' | 'doc' }
 
 // Something durable people can use or read.
@@ -22,7 +57,7 @@ export type Project = {
   people: string[] // GitHub logins
   links: LabLink[]
   origin?: string // where it came from, one sentence
-  updated?: string // YYYY-MM-DD: when the work last changed (for a repository, its last push)
+  period?: Period // when the bulk of the work was done
   order: number
   draft: boolean
 }
@@ -60,7 +95,7 @@ export const parseProject = (f: Fields): Project => ({
   people: f.stringList('people'),
   links: f.list('links', parseLink),
   origin: f.optionalString('origin'),
-  updated: f.optionalDate('updated'),
+  period: parsePeriod(f, 'period'),
   order: f.number('order', 999),
   draft: f.boolean('draft', false),
 })

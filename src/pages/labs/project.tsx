@@ -3,7 +3,7 @@ import { marked } from 'marked'
 import { Layout } from '../../design/common/layout'
 import { StageTag, DraftNotice, Byline } from '../../design/components/stage-tag'
 import { NoteCard } from '../../design/components/item-card'
-import { KIND_LABELS, type Labs, type Project } from '../../labs/model'
+import { KIND_LABELS, formatPeriod, type Labs, type Project } from '../../labs/model'
 import type { CollectionItem } from '../../build/collections'
 import type { SiteConfig } from '../../build/config'
 
@@ -24,7 +24,10 @@ export function ProjectPage({
     <Layout title={p.title} config={config}>
       <article class="lab-item content-page">
         <header class="lab-item__header">
-          <p class="lab-item__kind">{KIND_LABELS[p.kind]}</p>
+          <p class="lab-item__kind">
+            {KIND_LABELS[p.kind]}
+            {p.period ? ` · ${formatPeriod(p.period)}` : null}
+          </p>
           <h1>{p.title}</h1>
           <p class="lab-item__summary">{p.summary}</p>
           <StageTag stage={p.stage} withPromise />

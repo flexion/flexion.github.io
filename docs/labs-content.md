@@ -15,7 +15,7 @@ Something durable people can use or read. Pages at `/projects/<slug>/`.
 | `people` | no | GitHub logins of everyone who contributed, shown after "Contributors:" |
 | `links` | no | `{label, url, kind}` with kind `demo`, `repo`, `case-study` or `doc` |
 | `origin` | no | One sentence on where it came from |
-| `updated` | no | `YYYY-MM-DD`: when the work last changed. For a repository, its last push (for Forms, the later of forms and forms-lab) |
+| `period` | no | When the bulk of the work was done, coarsely: a month (`2026-11`) or `{ from: 2024-06, to: 2026-04 }`. Judge it from where most commits fall, not the latest commit. Shown as "November 2026", "March–May 2025" or "2024–2026" |
 | `order` | no | Sort order on lists (default 999) |
 | `draft` | no | `true` shows a notice that the people named have not reviewed it yet |
 
