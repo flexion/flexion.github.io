@@ -38,10 +38,33 @@ A dated write-up: written once, then left as a record. Pages at `/notes/<slug>/`
 
 Suggested body sections: What we did, What we found, What came out of it, What's next.
 
+## Areas: `content/areas/<slug>.md`
+
+Areas group projects by the kind of work they come from. They belong to the v-workbench preview only; the type and
+loader are in `src/labs/areas.ts`, so `src/labs/model.ts` stays shared. Pages at `/areas/<slug>/`.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `title` | yes | Name of the area |
+| `summary` | yes | One sentence on the kind of work it holds |
+| `order` | no | Sort order on the home page and the projects index (default 999) |
+| `projects` | no | Project slugs, in the order they are shown |
+
+The body is optional markdown, rendered on the area page. Keep headings out of it, or start at `##`.
+
+The build fails if an area names a project that does not exist, or if a project is listed in more than one area. A
+project in no area still gets its own page and appears under "Other projects" on `/projects/`, but not on the home
+page.
+
+Today there are two: `public-services` (Forms, Messaging, Document Extractor) and `ai-interaction` (IML).
+
 ## Views
 
 - `src/pages/labs/project.tsx`: header (kind, title, summary, stage with its promise, byline, draft notice), body,
   where it came from, links, and the notes that name the project.
 - `src/pages/labs/note.tsx`: header (date, status, title, summary, byline, draft notice), the question, body, and the
   projects it names.
-- Cards for index pages: `ProjectCard` and `NoteCard` in `src/design/components/item-card/`.
+- `src/pages/labs/area.tsx`, `projects-index.tsx` and `notes-index.tsx`: the area pages and the two indexes (see
+  `docs/views/`).
+- Cards for index pages: `ProjectCard` and `NoteCard` in `src/design/components/item-card/`; one area with its cards:
+  `AreaSection` in `src/design/components/area-section/`.
