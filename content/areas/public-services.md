@@ -1,9 +1,9 @@
 ---
 title: Open source from our GSA work
-summary: Open source code from projects Flexion did for the General Services Administration (GSA).
+summary: From the General Services Administration's (GSA) 10x program and its Public Benefits Studio.
 order: 1
 projects: [forms, messaging, document-extractor]
 ---
 
-Forms came out of GSA's 10x program. Messaging and Document Extractor came out of GSA's Public Benefits Studio. The
-code is public on GitHub, and you can read it or fork it.
+Forms came out of 10x. Messaging and Document Extractor came out of the Public Benefits Studio. The code is on
+GitHub under open source licenses, so anyone can read it, fork it or build on it.
