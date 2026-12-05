@@ -21,5 +21,6 @@
 @import url("./components/sortable-table/styles.css") layer(components);
 @import url("./components/copy-button/styles.css") layer(components);
 @import url("./components/side-nav/styles.css") layer(components);
+@import url("./components/preview-banner/styles.css") layer(components);
 @import url("./common/content-page.css") layer(components);
 @import url("./utilities.css") layer(utilities);

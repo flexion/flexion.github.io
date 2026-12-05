@@ -36,6 +36,17 @@ The environment entry itself persists in the Deployments sidebar. Deleting envir
 
 `CNAME` at the source repo root contains `labs.flexion.us`. The build driver (`src/build/entry.tsx`) copies it into `dist/` on production builds only — preview subdirectories must not carry a CNAME.
 
+## Preview builds are marked
+
+Any build whose base path is not `/` is a branch preview (`isPreview` in `src/build/config.ts`). Every page of a
+preview carries:
+
+- `<meta name="robots" content="noindex, nofollow">`, so search engines don't index drafts, and
+- a "Preview, not final" banner linking to the live site (`src/design/components/preview-banner/`).
+
+Production builds have neither. Previews are still public: anyone with the URL can open them, and the branch is
+visible in this public repository.
+
 ## Base path
 
 `SITE_BASE_URL` is the single knob that changes how internal links and asset URLs are emitted. The default is `/`. Any non-root value is normalized to `/path/`.
