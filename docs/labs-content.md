@@ -1,6 +1,6 @@
-# Labs content: projects and notes
+# Labs content: projects, notes and questions
 
-Two content collections (see `content-collections.md`) describe Labs work. `src/labs/model.ts` holds their schemas.
+Three content collections (see `content-collections.md`) describe Labs work. `src/labs/model.ts` holds the schemas for projects and notes; `src/labs/questions.ts` for questions.
 
 ## Projects: `content/projects/<slug>.md`
 
@@ -38,10 +38,32 @@ A dated write-up: written once, then left as a record. Pages at `/notes/<slug>/`
 
 Suggested body sections: What we did, What we found, What came out of it, What's next.
 
+## Questions: `content/questions/<slug>.md`
+
+An open question we're exploring. Each one collects the notes (what we tried) and projects (what came out of it) that
+bear on it. Pages at `/questions/<slug>/`, listed at `/questions/` and on the home page in `order`. The schema and
+loader are in `src/labs/questions.ts`, apart from `src/labs/model.ts`, which the preview variants share.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `question` | yes | The question, in plain words |
+| `summary` | yes | Why it matters to us, one or two sentences |
+| `status` | yes | `open` or `answered-for-now`. Each status's meaning is shown on the page (`QUESTION_STATUS_PROMISES`) |
+| `order` | no | Sort order (default 999) |
+| `projects` | no | Project slugs; the build fails if one does not exist |
+| `notes` | no | Note slugs; the build fails if one does not exist |
+
+The body is optional markdown, shown as "What we think so far". Keep it modest: say how sure we are.
+
 ## Views
 
 - `src/pages/labs/project.tsx`: header (kind, title, summary, stage with its promise, byline, draft notice), body,
   where it came from, links, and the notes that name the project.
 - `src/pages/labs/note.tsx`: header (date, status, title, summary, byline, draft notice), the question, body, and the
   projects it names.
-- Cards for index pages: `ProjectCard` and `NoteCard` in `src/design/components/item-card/`.
+- `src/pages/questions/question.tsx`: the question, summary, status, what we think so far, what we've tried (notes)
+  and what came out of it (projects).
+- Index pages: `src/pages/questions/index.tsx`, `src/pages/labs/notes-index.tsx` and
+  `src/pages/labs/projects-index.tsx` (grouped by stage).
+- Cards for index pages: `ProjectCard` and `NoteCard` in `src/design/components/item-card/`, and `QuestionCard` and
+  `QuestionStatus` in `src/design/components/question-card/`.
