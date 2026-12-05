@@ -1,23 +1,13 @@
-import { QuestionCard, QuestionStatus } from './index'
-import { QUESTION_STATUSES } from '../../../labs/questions'
+import { QuestionCard } from './index'
 
 export function QuestionCardExamples() {
   return (
     <section id="question-card">
-      <h2>Question card and status</h2>
+      <h2>Question card</h2>
       <p>
-        A block for one open question, used on the home page and the questions index. Wrap several in{' '}
+        A block for one question, used on the home page and the questions index. Wrap several in{' '}
         <code>.question-list</code>.
       </p>
-      <h3>Statuses</h3>
-      <div class="l-cluster">
-        {QUESTION_STATUSES.map((s) => (
-          <QuestionStatus status={s} />
-        ))}
-      </div>
-      <h3>With explanation</h3>
-      <QuestionStatus status="open" withPromise />
-      <h3>Card</h3>
       <div class="question-list">
         <QuestionCard
           basePath="/"
@@ -26,9 +16,8 @@ export function QuestionCardExamples() {
             slug: 'example',
             body: '',
             data: {
-              question: 'Can we answer an example question?',
+              question: 'What is an example question?',
               summary: 'Why it matters to us, in a sentence or two.',
-              status: 'open',
               order: 1,
               projects: ['example'],
               notes: [],

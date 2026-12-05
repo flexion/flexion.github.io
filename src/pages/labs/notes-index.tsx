@@ -10,8 +10,7 @@ export function NotesIndex({ labs, config }: { labs: Labs; config: SiteConfig })
         <header class="lab-item__header">
           <h1>Notes</h1>
           <p class="lab-item__summary">
-            Dated write-ups of what we tried and what we found. Each is written once, then left as a record. Newest
-            first.
+            Dated write-ups of things we tried, newest first.
           </p>
         </header>
         {labs.notes.length > 0 ? (

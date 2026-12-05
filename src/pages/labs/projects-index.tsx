@@ -14,8 +14,7 @@ export function ProjectsIndex({ labs, config }: { labs: Labs; config: SiteConfig
         <header class="lab-item__header">
           <h1>Projects</h1>
           <p class="lab-item__summary">
-            What our work has produced: products, tools, specifications and patterns. Grouped by how far along each
-            one is, so you know what you can rely on.
+            Code and specifications that came out of our work, grouped by stage.
           </p>
         </header>
         {groups.map((g) => (

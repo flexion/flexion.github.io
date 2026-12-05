@@ -14,7 +14,6 @@ describe('loadQuestions', () => {
     expect(questions[0].data).toEqual({
       question: 'Asked first?',
       summary: 'Why it matters.',
-      status: 'open',
       order: 1,
       projects: ['thing'],
       notes: ['2026-01-tried'],

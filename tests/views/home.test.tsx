@@ -25,7 +25,7 @@ const note = (slug: string, date: string): CollectionItem<Note> => ({
 })
 
 const labs: Labs = {
-  projects: [project('forms', 'Forms', 'supported'), project('iml', 'IML', 'experiment')],
+  projects: [project('forms', 'Forms', 'experiment'), project('iml', 'IML', 'experiment')],
   notes: [note('n4', '2026-04-01'), note('n3', '2026-03-01'), note('n2', '2026-02-01'), note('n1', '2026-01-01')],
 }
 
@@ -34,9 +34,8 @@ const questions: CollectionItem<Question>[] = [
     slug: 'reaching-people',
     body: '',
     data: {
-      question: 'How do we make public services easy to reach?',
+      question: 'How do we make government forms and text messages easier to use?',
       summary: 'Friendly forms matter.',
-      status: 'answered-for-now',
       order: 1,
       projects: ['forms'],
       notes: [],
@@ -46,9 +45,8 @@ const questions: CollectionItem<Question>[] = [
     slug: 'ai',
     body: '',
     data: {
-      question: 'Can an AI assistant be held to what it has been told?',
+      question: 'Can we limit an AI assistant to the screens and data we give it?',
       summary: 'Making things up is worse than nothing.',
-      status: 'open',
       order: 2,
       projects: ['iml'],
       notes: ['n4'],
@@ -64,13 +62,13 @@ describe('Home', () => {
     const html = await render()
     expect(html).toMatch(/<h1[^>]*>Flexion Labs<\/h1>/)
     expect(html.match(/<h1/g)).toHaveLength(1)
-    expect(html).toContain('Flexion Labs is where we work on questions in the open.')
-    expect(html).toContain('Each page says which.')
+    expect(html).toContain('Flexion builds software for government agencies.')
+    expect(html).toContain('Everything here is an experiment.')
   })
 
   test('renders one block per question, in order, each linking to its page', async () => {
     const html = await render()
-    expect(html).toContain("Questions we&#39;re exploring")
+    expect(html).toMatch(/<h2[^>]*>Questions<\/h2>/)
     const a = html.indexOf('href="/questions/reaching-people/"')
     const b = html.indexOf('href="/questions/ai/"')
     expect(a).toBeGreaterThan(-1)
@@ -78,22 +76,16 @@ describe('Home', () => {
     expect(html).toContain('Friendly forms matter.')
   })
 
-  test('shows each question status', async () => {
-    const html = await render()
-    expect(html).toContain('Answered for now')
-    expect(html).toContain('data-status="open"')
-  })
-
-  test('names the projects that answer each question, with their stage', async () => {
+  test('names the projects each question links to, with their stage', async () => {
     const html = await render()
     expect(html).toContain('href="/projects/forms/"')
     expect(html).toContain('href="/projects/iml/"')
     expect(html).toContain('data-stage="experiment"')
   })
 
-  test('says so when nothing answers a question yet', async () => {
+  test('says so when a question names no projects', async () => {
     const html = await render(config, [{ ...questions[0], data: { ...questions[0].data, projects: [] } }])
-    expect(html).toContain('Nothing yet.')
+    expect(html).toContain('None yet.')
   })
 
   test('shows up to three latest notes, newest first', async () => {
@@ -118,6 +110,11 @@ describe('Home', () => {
     const html = await render()
     expect(html).not.toContain('Featured work')
     expect(html).not.toContain('home-stats')
+  })
+
+  test('does not show a status on question cards', async () => {
+    const html = await render()
+    expect(html).not.toContain('data-status')
   })
 
   test('prefixes internal links with the base path', async () => {

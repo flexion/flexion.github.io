@@ -1,11 +1,12 @@
 ---
-question: Can a machine read a document well enough to skip retyping?
-summary: Staff spend hours copying data from uploaded documents into the systems they work in. If a machine can do that reliably, they can spend that time deciding instead.
-status: answered-for-now
+question: Can software pull data out of uploaded documents so staff don't have to retype it?
+summary: Staff who process applications spend time copying information from uploaded documents into the systems they use.
 order: 2
 projects: [document-extractor]
 ---
 
-For many documents, yes. Document Extractor recognizes the key fields in PDFs and images and maps them into
-structured data that existing systems can use. A person still checks the result. We'd rather say that plainly
-than promise a machine that never needs checking.
+Document Extractor is a proof of concept from Flexion's work for GSA's Public Benefits Studio. It uses optical
+character recognition (OCR) and AI to find key fields in PDFs and images, and turns them into structured data that
+other systems can take in. It runs on Amazon Web Services (AWS).
+
+The project is no longer being developed.

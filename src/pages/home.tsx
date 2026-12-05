@@ -24,11 +24,9 @@ export type HeroContent = {
 export const HOME_HERO = {
   title: 'Flexion Labs',
   paragraphs: [
-    'Flexion Labs is where we work on questions in the open.',
-    'We build software for public agencies, and we keep running into the same hard questions: how to make a form friendly, how to trust a machine to read a document, how to let AI help without letting it make things up.',
-    "Here is what we're trying, what we've found so far, and the tools that came out of it. Some of it is solid. Some of it is a first attempt. Each page says which.",
-  ],
-}
+    'Flexion builds software for government agencies. Flexion Labs is where we publish code and notes from that work.',
+    "We've grouped the projects and notes by the question each one relates to. Everything here is an experiment.",
+  ],}
 
 const LATEST_NOTES = 3
 
@@ -56,7 +54,7 @@ export function Home({
       </section>
 
       <section class="home-questions" aria-labelledby="questions-heading">
-        <h2 id="questions-heading">Questions we're exploring</h2>
+        <h2 id="questions-heading">Questions</h2>
         <div class="question-list">
           {questions.map((q) => (
             <QuestionCard question={q} projects={projectsOf(q.data, labs)} basePath={config.basePath} headingLevel={3} />

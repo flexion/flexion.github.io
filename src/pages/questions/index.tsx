@@ -15,13 +15,13 @@ export function QuestionsIndex({
   config: SiteConfig
 }) {
   return (
-    <Layout title="Questions we're exploring" config={config}>
+    <Layout title="Questions" config={config}>
       <div class="l-stack" data-space="lg">
         <header class="lab-item__header">
-          <h1>Questions we're exploring</h1>
+          <h1>Questions</h1>
           <p class="lab-item__summary">
-            The hard questions we keep running into, what we've tried, and what we think so far. Some have an answer
-            that works for now. Some are still open.
+            Questions that come up in our work for government agencies. Each one links to our notes and to the
+            projects that relate to it.
           </p>
         </header>
         <div class="question-list">

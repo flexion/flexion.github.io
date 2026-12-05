@@ -2,19 +2,19 @@
 
 ## Purpose
 
-Lists every question we're exploring, so a reader can see the whole set and pick one.
+Lists every question, so a reader can see the whole set and pick one.
 
 ## Inputs
 
 - `questions` — the questions collection, sorted by `order`.
-- `labs` — projects, to name what answers each question.
+- `labs` — projects, to name the projects each question links to.
 - `config` — base path, build time.
 
 ## Behavior
 
-- **When the page loads, then** "Questions we're exploring" is the `<h1>`, followed by a short introduction.
+- **When the page loads, then** "Questions" is the `<h1>`, followed by a short introduction.
 - **Then** one `QuestionCard` per question renders in `order`, with the question as an `<h2>` linking to its page, the
-  summary, the status, and the projects that answer it so far with their stage tags.
+  summary, and the projects it names with their stage tags.
 
 ## Fallbacks
 

@@ -1,7 +1,6 @@
 import { raw } from 'hono/html'
 import { marked } from 'marked'
 import { Layout } from '../../design/common/layout'
-import { QuestionStatus } from '../../design/components/question-card'
 import { ProjectCard, NoteCard } from '../../design/components/item-card'
 import { projectsOf, notesOf, type Question } from '../../labs/questions'
 import type { Labs } from '../../labs/model'
@@ -26,20 +25,19 @@ export function QuestionPage({
       <article class="lab-item content-page">
         <header class="lab-item__header">
           <p class="lab-item__kind">
-            <a href={url('/questions/', config.basePath)}>A question we're exploring</a>
+            <a href={url('/questions/', config.basePath)}>Questions</a>
           </p>
           <h1>{q.question}</h1>
           <p class="lab-item__summary">{q.summary}</p>
-          <QuestionStatus status={q.status} withPromise />
         </header>
         {question.body ? (
           <section aria-labelledby="so-far-heading">
-            <h2 id="so-far-heading">What we think so far</h2>
+            <h2 id="so-far-heading">So far</h2>
             {raw(marked.parse(question.body, { async: false }) as string)}
           </section>
         ) : null}
         <section aria-labelledby="tried-heading">
-          <h2 id="tried-heading">What we've tried</h2>
+          <h2 id="tried-heading">Notes</h2>
           {notes.length > 0 ? (
             <div class="item-list">
               {notes.map((n) => (
@@ -47,11 +45,11 @@ export function QuestionPage({
               ))}
             </div>
           ) : (
-            <p>No notes written up yet.</p>
+            <p>No notes yet.</p>
           )}
         </section>
         <section aria-labelledby="came-out-heading">
-          <h2 id="came-out-heading">What came out of it</h2>
+          <h2 id="came-out-heading">Projects</h2>
           {projects.length > 0 ? (
             <div class="item-list">
               {projects.map((p) => (
@@ -59,7 +57,7 @@ export function QuestionPage({
               ))}
             </div>
           ) : (
-            <p>Nothing yet.</p>
+            <p>No projects yet.</p>
           )}
         </section>
       </article>

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lists everything our work has produced, grouped by stage, so a reader knows what they can rely on.
+Lists the code and specifications that came out of our work, grouped by stage.
 
 ## Inputs
 

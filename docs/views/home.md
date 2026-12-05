@@ -2,8 +2,8 @@
 
 ## Purpose
 
-First impression for every visitor. Tells the story of what Flexion Labs is figuring out: the open questions we keep
-running into, what answers each one so far, and the latest notes. Then hands visitors off to the commitment page and
+First impression for every visitor. Says what Flexion Labs is, lists the questions our work is grouped by with the
+projects each one names, and shows the latest notes. Then hands visitors off to the commitment page and
 to flexion.us.
 
 ## Inputs
@@ -21,9 +21,9 @@ across preview variants.
 
 - **When the page loads, then** the hero renders "Flexion Labs" as the page's only `<h1>`, followed by the hero
   paragraphs.
-- **When there are questions, then** a "Questions we're exploring" section renders one `QuestionCard` per question in
-  `order`: the question as an `<h3>` linking to `/questions/<slug>/`, its summary, its status, and a line naming the
-  projects that answer it so far, each linked and with its stage tag. A link to `/questions/` follows.
+- **When there are questions, then** a "Questions" section renders one `QuestionCard` per question in
+  `order`: the question as an `<h3>` linking to `/questions/<slug>/`, its summary, and a "Projects:" line naming the
+  projects it names, each linked and with its stage tag. Cards show no status. A link to `/questions/` follows.
 - **When there are notes, then** a "Latest notes" section renders up to three `NoteCard`s, newest first, and a link to
   `/notes/`.
 - **When the page loads, then** a "Learn more" section renders two side-by-side teasers, one linking to
@@ -33,7 +33,7 @@ across preview variants.
 
 ## Fallbacks
 
-- A question that names no projects shows "Nothing yet." on its answers line.
+- A question that names no projects shows "None yet." on its projects line.
 - With no notes, the "Latest notes" section is omitted.
 - With no questions, the section renders its heading and the link to the questions index.
 
