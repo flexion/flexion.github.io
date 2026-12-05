@@ -9,11 +9,11 @@ const project = (
   title: string,
   order: number,
   stage: Project['stage'] = 'experiment',
-  updated?: string,
+  period?: string,
 ): CollectionItem<Project> => ({
   slug,
   body: '',
-  data: { title, summary: `${title} summary.`, kind: 'tool', stage, people: [], links: [], order, updated, draft: false },
+  data: { title, summary: `${title} summary.`, kind: 'tool', stage, people: [], links: [], order, period: period ? { from: period, to: period } : undefined, draft: false },
 })
 
 const note = (slug: string, title: string, date: string, projects: string[]): CollectionItem<Note> => ({
@@ -24,9 +24,9 @@ const note = (slug: string, title: string, date: string, projects: string[]): Co
 
 export const labs: Labs = {
   projects: [
-    project('forms', 'Forms', 1, 'experiment', '2026-10-15'),
+    project('forms', 'Forms', 1, 'experiment', '2026-10'),
     project('messaging', 'Messaging', 2),
-    project('iml', 'IML', 10, 'experiment', '2026-11-25'),
+    project('iml', 'IML', 10, 'experiment', '2026-11'),
     project('loose', 'Loose end', 20),
   ],
   notes: [

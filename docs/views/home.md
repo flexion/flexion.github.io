@@ -19,9 +19,10 @@ own.
 
 - **When the page loads, then** the hero renders "Flexion Labs" as the page's only `<h1>`, the opening, and an inline
   "Areas:" line linking to each area page in `order`.
-- **Then** "Latest" renders up to ten items from `buildFeed` (`src/labs/feed.ts`) with the `Feed` component. Notes
-  are dated by `date` (when written); projects by `updated` (when the work last changed, shown as "Updated …").
-  Newest first; projects with no `updated` date come last, in their usual order. Each row shows its date, its kind
+- **Then** "Latest" renders up to ten items from `buildFeed` (`src/labs/feed.ts`) with the `Feed` component. Dates
+  are coarse: a note shows the month it was written; a project shows its `period`, when the bulk of the work was
+  done ("November 2026", "2024–2026"). Sorted newest first by month (a project by the end of its period; at the
+  same month, projects before notes); projects with no period come last, in their usual order. Each row shows its date, its kind
   ("Note", "Tool", "Specification"…), and its area inline, then its title (`<h3>`), summary and, for projects, its
   stage. Links to `/projects/` and `/notes/` follow.
 - **When the page loads, then** a "Learn more" section renders two teasers: one linking to `/commitment/`, one to

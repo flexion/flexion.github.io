@@ -16,7 +16,8 @@ export function FeedExamples() {
             title: 'Example note',
             summary: 'What was tried, in one sentence.',
             label: 'Note',
-            date: '2026-11-20',
+            month: '2026-11',
+            when: 'November 2026',
           },
           {
             type: 'project',
@@ -25,7 +26,8 @@ export function FeedExamples() {
             title: 'Example project',
             summary: 'What the code does, in one sentence.',
             label: 'Tool',
-            date: '2026-10-01',
+            month: '2026-10',
+            when: 'October 2026',
             stage: 'experiment',
           },
         ]}

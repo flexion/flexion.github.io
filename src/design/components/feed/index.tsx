@@ -1,6 +1,5 @@
 import { url } from '../../../build/config'
 import { StageTag } from '../stage-tag'
-import { formatDate } from '../item-card'
 import type { FeedItem } from '../../../labs/feed'
 
 // A reverse-chronological list of Labs projects and notes. Each row shows
@@ -21,12 +20,7 @@ export function Feed({
         return (
           <li class="feed__item" data-type={item.type}>
             <p class="feed__meta">
-              {item.date ? (
-                <time datetime={item.date}>
-                  {item.type === 'project' ? 'Updated ' : ''}
-                  {formatDate(item.date)}
-                </time>
-              ) : null}
+              {item.when ? <time datetime={item.month}>{item.when}</time> : null}
               <span>{item.label}</span>
               {item.area ? <a href={url(`/areas/${item.area.slug}/`, basePath)}>{item.area.title}</a> : null}
             </p>

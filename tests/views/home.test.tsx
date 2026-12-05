@@ -33,11 +33,12 @@ describe('Home', () => {
     expect(html).toContain('Latest')
     const feed = html.slice(html.indexOf('class="feed"'))
     const at = (s: string) => feed.indexOf(s)
-    // Fixture dates: Fourth note 2026-12-01, IML updated 2026-11-25, Third note 2026-11-20,
-    // Forms updated 2026-10-15, Second note 2026-10-01, First note 2026-09-01; Messaging and Loose end undated.
+    // By month: Fourth note 2026-12; IML (period 2026-11) before Third note 2026-11; Forms (2026-10) before
+    // Second note 2026-10; First note 2026-09; Messaging and Loose end have no period and come last.
     const order = ['Fourth note', '>IML<', 'Third note', '>Forms<', 'Second note', 'First note', '>Messaging<', '>Loose end<']
     for (let i = 1; i < order.length; i++) expect(at(order[i - 1])).toBeLessThan(at(order[i]))
-    expect(html).toContain('Updated November 25, 2026')
+    expect(feed).toContain('<time datetime="2026-11">November 2026</time>')
+    expect(feed).not.toContain('Updated')
     expect(html).toContain('href="/projects/"')
     expect(html).toContain('href="/notes/"')
   })
