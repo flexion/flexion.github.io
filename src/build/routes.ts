@@ -1,13 +1,31 @@
 import type { Catalog } from '../catalog/types'
 import type { Labs } from '../labs/model'
+import type { Question } from '../labs/questions'
+import type { CollectionItem } from './collections'
 
 export type Route = {
   path: string // always starts with "/" and ends with "/"
-  view: 'home' | 'work-index' | 'work-detail' | 'health' | 'commitment' | 'design-system' | 'project' | 'note'
+  view:
+    | 'home'
+    | 'work-index'
+    | 'work-detail'
+    | 'health'
+    | 'commitment'
+    | 'design-system'
+    | 'project'
+    | 'note'
+    | 'questions-index'
+    | 'question'
+    | 'notes-index'
+    | 'projects-index'
   slug?: string
 }
 
-export function allRoutes(catalog: Catalog, labs: Labs = { projects: [], notes: [] }): Route[] {
+export function allRoutes(
+  catalog: Catalog,
+  labs: Labs = { projects: [], notes: [] },
+  questions: CollectionItem<Question>[] = [],
+): Route[] {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const _catalog = catalog
   const routes: Route[] = [
@@ -23,6 +41,12 @@ export function allRoutes(catalog: Catalog, labs: Labs = { projects: [], notes: 
   //   if (entry.hidden) continue
   //   routes.push({ path: `/work/${entry.name}/`, view: 'work-detail', slug: entry.name })
   // }
+  routes.push(
+    { path: '/questions/', view: 'questions-index' },
+    { path: '/notes/', view: 'notes-index' },
+    { path: '/projects/', view: 'projects-index' },
+  )
+  for (const q of questions) routes.push({ path: `/questions/${q.slug}/`, view: 'question', slug: q.slug })
   for (const p of labs.projects) routes.push({ path: `/projects/${p.slug}/`, view: 'project', slug: p.slug })
   for (const n of labs.notes) routes.push({ path: `/notes/${n.slug}/`, view: 'note', slug: n.slug })
   return routes

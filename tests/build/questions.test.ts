@@ -2,6 +2,7 @@ import { describe, test, expect } from 'bun:test'
 import { join } from 'node:path'
 import { loadLabs } from '../../src/labs/model'
 import { loadQuestions, projectsOf, notesOf } from '../../src/labs/questions'
+import { allRoutes } from '../../src/build/routes'
 
 const FIXTURES = join(import.meta.dir, '..', 'fixtures', 'questions')
 
@@ -44,6 +45,17 @@ describe('loadQuestions', () => {
     await expect(loadQuestions(root, withProject)).rejects.toThrow(
       'content/questions/x.md: "notes" names unknown note "missing-note"',
     )
+  })
+
+  test('adds index routes and a route for every question', async () => {
+    const root = join(FIXTURES, 'ok')
+    const labs = await loadLabs(root)
+    const paths = allRoutes([], labs, await loadQuestions(root, labs)).map((r) => r.path)
+    expect(paths).toContain('/questions/')
+    expect(paths).toContain('/notes/')
+    expect(paths).toContain('/projects/')
+    expect(paths).toContain('/questions/sooner/')
+    expect(paths).toContain('/questions/later/')
   })
 })
 
