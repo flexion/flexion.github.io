@@ -20,37 +20,31 @@ describe('Home', () => {
     for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1)
   })
 
-  test('renders one section per area, in order, with its summary, projects in area order and a link to the area', async () => {
+  test('links to each area inline, in order, under the intro', async () => {
     const html = await render()
     const at = (s: string) => html.indexOf(s)
-    expect(at('Public sector open source')).toBeGreaterThan(-1)
-    expect(at('Public sector open source')).toBeLessThan(at('AI interaction'))
-    expect(html).toContain('Tools from agency work.')
-    expect(at('href="/projects/messaging/"')).toBeLessThan(at('href="/projects/forms/"'))
-    expect(at('href="/projects/forms/"')).toBeLessThan(at('href="/projects/iml/"'))
-    expect(html).toContain('href="/areas/public-services/"')
-    expect(html).toContain('href="/areas/ai-interaction/"')
-    expect(html).toContain('Experiment')
+    expect(html).toContain('class="home-areas"')
+    expect(at('href="/areas/public-services/"')).toBeGreaterThan(-1)
+    expect(at('href="/areas/public-services/"')).toBeLessThan(at('href="/areas/ai-interaction/"'))
   })
 
-  test('does not show projects outside every area', async () => {
-    expect(await render()).not.toContain('/projects/loose/')
-  })
-
-  test('shows the three newest notes and links to all notes', async () => {
+  test('shows projects and notes in one list, newest first, with links to all projects and notes', async () => {
     const html = await render()
-    expect(html).toContain('Latest notes')
-    const at = (s: string) => html.indexOf(s)
-    expect(at('Fourth note')).toBeGreaterThan(-1)
-    expect(at('Fourth note')).toBeLessThan(at('Third note'))
-    expect(at('Third note')).toBeLessThan(at('Second note'))
-    expect(html).not.toContain('First note')
+    expect(html).toContain('Latest')
+    const feed = html.slice(html.indexOf('class="feed"'))
+    const at = (s: string) => feed.indexOf(s)
+    // Fixture dates: Fourth note 2026-12-01, IML updated 2026-11-25, Third note 2026-11-20,
+    // Forms updated 2026-10-15, Second note 2026-10-01, First note 2026-09-01; Messaging and Loose end undated.
+    const order = ['Fourth note', '>IML<', 'Third note', '>Forms<', 'Second note', 'First note', '>Messaging<', '>Loose end<']
+    for (let i = 1; i < order.length; i++) expect(at(order[i - 1])).toBeLessThan(at(order[i]))
+    expect(html).toContain('Updated November 25, 2026')
+    expect(html).toContain('href="/projects/"')
     expect(html).toContain('href="/notes/"')
   })
 
-  test('omits the notes section when there are no notes', async () => {
-    const html = await render(config, { ...labs, notes: [] })
-    expect(html).not.toContain('Latest notes')
+  test('omits the feed when there is nothing to show', async () => {
+    const html = await render(config, { projects: [], notes: [] })
+    expect(html).not.toContain('class="feed"')
   })
 
   test('renders the Learn more section with commitment and about teasers', async () => {

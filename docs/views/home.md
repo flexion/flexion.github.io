@@ -2,14 +2,14 @@
 
 ## Purpose
 
-First impression for every visitor. Tells the story of how Flexion works: an opening in plain voice, then each area of
-work with its projects, then the latest notes, then the hand-off to the commitment page and to flexion.us.
+First impression for every visitor. A short opening, links to the areas of work, then one list of the latest
+projects and notes, newest first, then the hand-off to the commitment page and to flexion.us.
 
 ## Inputs
 
 - `learnMore` — `{ commitment, about }` from `content/home.md` front-matter (`src/build/hero.ts`).
 - `areas` — the areas collection (`content/areas/`), sorted by `order`.
-- `labs` — projects and notes (`src/labs/model.ts`); notes newest first.
+- `labs` — projects and notes (`src/labs/model.ts`).
 - `config` — base path, build time.
 
 The hero text is `HOME_HERO` in `src/pages/home.tsx`, not `content/home.md`: this preview variant's opening is its
@@ -17,22 +17,22 @@ own.
 
 ## Behavior
 
-- **When the page loads, then** the hero renders "Flexion Labs" as the page's only `<h1>`, followed by the opening
-  paragraphs.
-- **For each area, in `order`, then** an `AreaSection` renders: the area title as an `<h2>` linked to
-  `/areas/<slug>/`, its summary, its projects as `ProjectCard`s (`<h3>`) in the area's own order, and a "More on
-  <area>" link.
-- **When there are notes, then** "Latest notes" renders up to three `NoteCard`s, newest first, and an "All notes"
-  link to `/notes/`.
+- **When the page loads, then** the hero renders "Flexion Labs" as the page's only `<h1>`, the opening, and an inline
+  "Areas:" line linking to each area page in `order`.
+- **Then** "Latest" renders up to ten items from `buildFeed` (`src/labs/feed.ts`) with the `Feed` component. Notes
+  are dated by `date` (when written); projects by `updated` (when the work last changed, shown as "Updated …").
+  Newest first; projects with no `updated` date come last, in their usual order. Each row shows its date, its kind
+  ("Note", "Tool", "Specification"…), and its area inline, then its title (`<h3>`), summary and, for projects, its
+  stage. Links to `/projects/` and `/notes/` follow.
 - **When the page loads, then** a "Learn more" section renders two teasers: one linking to `/commitment/`, one to
-  `https://flexion.us/`. The grid collapses to a single column below 48rem.
+  `https://flexion.us/`.
 - Every internal link is built with `url(path, config.basePath)`, so previews link within the preview.
 
 ## Fallbacks
 
-- No areas: the page goes straight from the hero to the notes.
-- No notes: the "Latest notes" section is omitted.
-- A project in no area does not appear on the home page; it is listed on `/projects/`.
+- No areas: the "Areas:" line is omitted.
+- No projects or notes: the "Latest" section is omitted.
+- A note's area is the area of the first project it names; a note naming no project shows no area.
 
 ## Tests
 

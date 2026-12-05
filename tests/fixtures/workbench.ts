@@ -4,10 +4,16 @@ import type { Area } from '../../src/labs/areas'
 
 // In-memory projects, notes and areas for the v-workbench view tests.
 
-const project = (slug: string, title: string, order: number, stage: Project['stage'] = 'supported'): CollectionItem<Project> => ({
+const project = (
+  slug: string,
+  title: string,
+  order: number,
+  stage: Project['stage'] = 'experiment',
+  updated?: string,
+): CollectionItem<Project> => ({
   slug,
   body: '',
-  data: { title, summary: `${title} summary.`, kind: 'product', stage, people: [], links: [], order, draft: false },
+  data: { title, summary: `${title} summary.`, kind: 'tool', stage, people: [], links: [], order, updated, draft: false },
 })
 
 const note = (slug: string, title: string, date: string, projects: string[]): CollectionItem<Note> => ({
@@ -17,7 +23,12 @@ const note = (slug: string, title: string, date: string, projects: string[]): Co
 })
 
 export const labs: Labs = {
-  projects: [project('forms', 'Forms', 1), project('messaging', 'Messaging', 2), project('iml', 'IML', 10, 'experiment'), project('loose', 'Loose end', 20)],
+  projects: [
+    project('forms', 'Forms', 1, 'experiment', '2026-10-15'),
+    project('messaging', 'Messaging', 2),
+    project('iml', 'IML', 10, 'experiment', '2026-11-25'),
+    project('loose', 'Loose end', 20),
+  ],
   notes: [
     note('2026-12-d', 'Fourth note', '2026-12-01', ['iml']),
     note('2026-11-c', 'Third note', '2026-11-20', []),

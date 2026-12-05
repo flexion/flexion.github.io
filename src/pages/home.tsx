@@ -1,8 +1,8 @@
 import { Layout } from '../design/common/layout'
-import { AreaSection } from '../design/components/area-section'
-import { NoteCard } from '../design/components/item-card'
+import { Feed } from '../design/components/feed'
 import { url } from '../build/config'
-import { projectsOf, type Area } from '../labs/areas'
+import type { Area } from '../labs/areas'
+import { buildFeed } from '../labs/feed'
 import type { Labs } from '../labs/model'
 import type { CollectionItem } from '../build/collections'
 import type { SiteConfig } from '../build/config'
@@ -27,7 +27,7 @@ export const HOME_HERO = {
   ],
 }
 
-const LATEST_NOTES = 3
+const FEED_LENGTH = 10
 
 export function Home({
   learnMore,
@@ -40,7 +40,7 @@ export function Home({
   labs: Labs
   config: SiteConfig
 }) {
-  const latest = labs.notes.slice(0, LATEST_NOTES)
+  const feed = buildFeed(labs, areas).slice(0, FEED_LENGTH)
   return (
     <Layout title={null} config={config}>
       <section class="home-hero">
@@ -50,21 +50,26 @@ export function Home({
             <p>{p}</p>
           ))}
         </div>
+        {areas.length > 0 ? (
+          <p class="home-areas">
+            Areas:{' '}
+            {areas.map((a, i) => (
+              <>
+                {i > 0 ? ' · ' : null}
+                <a href={url(`/areas/${a.slug}/`, config.basePath)}>{a.data.title}</a>
+              </>
+            ))}
+          </p>
+        ) : null}
       </section>
 
-      {areas.map((area) => (
-        <AreaSection area={area} projects={projectsOf(area, labs)} basePath={config.basePath} headingLevel={2} />
-      ))}
-
-      {latest.length > 0 ? (
-        <section class="home-notes" aria-labelledby="notes-heading">
-          <h2 id="notes-heading">Latest notes</h2>
-          <div class="item-list">
-            {latest.map((n) => (
-              <NoteCard note={n} basePath={config.basePath} headingLevel={3} />
-            ))}
-          </div>
+      {feed.length > 0 ? (
+        <section class="home-feed" aria-labelledby="feed-heading">
+          <h2 id="feed-heading">Latest</h2>
+          <Feed items={feed} basePath={config.basePath} headingLevel={3} />
           <p>
+            <a href={url('/projects/', config.basePath)}>All projects &rarr;</a>
+            {' · '}
             <a href={url('/notes/', config.basePath)}>All notes &rarr;</a>
           </p>
         </section>

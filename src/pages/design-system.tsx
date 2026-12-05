@@ -18,6 +18,7 @@ import { CopyButtonExamples } from '../design/components/copy-button/examples'
 import { PreviewBannerExamples } from '../design/components/preview-banner/examples'
 import { StageTagExamples } from '../design/components/stage-tag/examples'
 import { ItemCardExamples } from '../design/components/item-card/examples'
+import { FeedExamples } from '../design/components/feed/examples'
 import { AreaSectionExamples } from '../design/components/area-section/examples'
 
 declare module 'hono/jsx' {
@@ -49,6 +50,7 @@ const NAV_ITEMS = [
   { href: '#preview-banner', label: 'Preview banner' },
   { href: '#stage-tag', label: 'Stage tag' },
   { href: '#item-card', label: 'Item cards' },
+  { href: '#feed', label: 'Feed' },
   { href: '#area-section', label: 'Area section' },
 ]
 
@@ -92,6 +94,7 @@ export function DesignSystem({ config }: { config: SiteConfig }) {
           <PreviewBannerExamples />
           <StageTagExamples />
           <ItemCardExamples />
+          <FeedExamples />
           <AreaSectionExamples />
         </div>
       </div>
