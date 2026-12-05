@@ -1,6 +1,6 @@
 ---
-title: Public sector open source
-summary: Open source code from projects Flexion did for the General Services Administration (GSA).
+title: Code from our GSA work
+summary: Public code from projects Flexion did for the General Services Administration (GSA).
 order: 1
 projects: [forms, messaging, document-extractor]
 ---
