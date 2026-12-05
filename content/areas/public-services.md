@@ -1,6 +1,6 @@
 ---
-title: Code from our GSA work
-summary: Public code from projects Flexion did for the General Services Administration (GSA).
+title: Open source from our GSA work
+summary: Open source code from projects Flexion did for the General Services Administration (GSA).
 order: 1
 projects: [forms, messaging, document-extractor]
 ---
