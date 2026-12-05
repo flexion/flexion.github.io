@@ -8,10 +8,7 @@ export function NotesIndex({ labs, config }: { labs: Labs; config: SiteConfig })
     <Layout title="Notes" config={config}>
       <header class="page-intro">
         <h1>Notes</h1>
-        <p>
-          Dated write-ups of what we tried and what we found, newest first. Each is written once and then left as a
-          record.
-        </p>
+        <p>Dated write-ups of what we tried, newest first.</p>
       </header>
       {labs.notes.length > 0 ? (
         <div class="item-list">

@@ -11,7 +11,7 @@ const at = (html: string, s: string) => html.indexOf(s)
 describe('AreaPage', () => {
   test('renders title, summary, body, projects in area order, then notes naming them', async () => {
     const html = await renderToHtml(<AreaPage area={areas[0]} labs={labs} config={config} />)
-    expect(html).toMatch(/<h1[^>]*>Public services, digitized<\/h1>/)
+    expect(html).toMatch(/<h1[^>]*>Public sector open source<\/h1>/)
     expect(html).toContain('Tools from agency work.')
     expect(html).toContain('<strong>public services</strong>')
     expect(at(html, '/projects/messaging/')).toBeLessThan(at(html, '/projects/forms/'))
@@ -30,7 +30,7 @@ describe('ProjectsIndex', () => {
   test('groups projects by area, in area order, then lists the rest under Other projects', async () => {
     const html = await renderToHtml(<ProjectsIndex areas={areas} labs={labs} config={config} />)
     expect(html).toMatch(/<h1[^>]*>Projects<\/h1>/)
-    expect(at(html, 'Public services, digitized')).toBeLessThan(at(html, 'AI interaction'))
+    expect(at(html, 'Public sector open source')).toBeLessThan(at(html, 'AI interaction'))
     expect(at(html, '/projects/iml/')).toBeLessThan(at(html, 'Other projects'))
     expect(at(html, 'Other projects')).toBeLessThan(at(html, '/projects/loose/'))
   })

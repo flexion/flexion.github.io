@@ -1,9 +1,9 @@
 ---
 title: AI interaction
-summary: How people and AI models can work together on a screen, safely and predictably.
+summary: Prototypes and draft specifications for AI assistants that use voice and a screen.
 order: 2
 projects: [iml]
 ---
 
-This work is newer and rougher. We try something small, write down what we learn as notes, and say so when we do
-not know yet. Nothing here is a product, and any of it may change or stop.
+This area starts with FlexCARS, a voice-and-screen assistant prototype built at Flexion, and IML, a draft
+specification that came out of it. Both are early experiments. We write up what we try as dated notes.

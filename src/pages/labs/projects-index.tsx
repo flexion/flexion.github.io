@@ -20,7 +20,7 @@ export function ProjectsIndex({
     <Layout title="Projects" config={config}>
       <header class="page-intro">
         <h1>Projects</h1>
-        <p>Everything we have put in Labs, grouped by the area of work it comes from. Each says how far along it is.</p>
+        <p>All Labs projects, grouped by area.</p>
       </header>
       {areas.map((area) => (
         <AreaSection area={area} projects={projectsOf(area, labs)} basePath={config.basePath} headingLevel={2} />

@@ -30,7 +30,7 @@ export const areas: CollectionItem<Area>[] = [
   {
     slug: 'public-services',
     body: 'Body of the **public services** area.',
-    data: { title: 'Public services, digitized', summary: 'Tools from agency work.', order: 1, projects: ['messaging', 'forms'] },
+    data: { title: 'Public sector open source', summary: 'Tools from agency work.', order: 1, projects: ['messaging', 'forms'] },
   },
   {
     slug: 'ai-interaction',

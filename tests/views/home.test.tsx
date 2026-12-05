@@ -12,8 +12,7 @@ describe('Home', () => {
     const html = await render()
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(html).toMatch(/<h1[^>]*>Flexion Labs<\/h1>/)
-    expect(html).toContain('This is where we show how we work.')
-    expect(html).toContain('Every page says how far along it is.')
+    expect(html).toContain('Flexion Labs is where we share code and notes from our work.')
   })
 
   test('headings never skip a level', async () => {
@@ -24,8 +23,8 @@ describe('Home', () => {
   test('renders one section per area, in order, with its summary, projects in area order and a link to the area', async () => {
     const html = await render()
     const at = (s: string) => html.indexOf(s)
-    expect(at('Public services, digitized')).toBeGreaterThan(-1)
-    expect(at('Public services, digitized')).toBeLessThan(at('AI interaction'))
+    expect(at('Public sector open source')).toBeGreaterThan(-1)
+    expect(at('Public sector open source')).toBeLessThan(at('AI interaction'))
     expect(html).toContain('Tools from agency work.')
     expect(at('href="/projects/messaging/"')).toBeLessThan(at('href="/projects/forms/"'))
     expect(at('href="/projects/forms/"')).toBeLessThan(at('href="/projects/iml/"'))

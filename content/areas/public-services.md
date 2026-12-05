@@ -1,9 +1,9 @@
 ---
-title: Public services, digitized
-summary: Tools that grew out of our work with federal agencies, now open for anyone to use.
+title: Public sector open source
+summary: Open source code from projects Flexion did for the General Services Administration (GSA).
 order: 1
 projects: [forms, messaging, document-extractor]
 ---
 
-Each of these started as work for a public agency. They are open source: you can fork them and run them yourself,
-or talk to us about putting them to work for the people you serve.
+Forms came out of GSA's 10x program. Messaging and Document Extractor came out of GSA's Public Benefits Studio. The
+code is public on GitHub, and you can read it or fork it.

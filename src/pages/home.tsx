@@ -23,8 +23,7 @@ export type HeroContent = {
 export const HOME_HERO = {
   title: 'Flexion Labs',
   intro: [
-    'This is where we show how we work. Some of what is here grew out of our work for public agencies and is ready to use. Some is newer and rougher: experiments, often with AI, that we write down as we go.',
-    'Every page says how far along it is.',
+    'Flexion Labs is where we share code and notes from our work. Some of the code is open source from projects we did for the General Services Administration (GSA). The rest comes from recent experiments with AI, which we write up as notes. Each project page shows its stage.',
   ],
 }
 
