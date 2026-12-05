@@ -23,7 +23,9 @@ across preview variants.
   (`HOME_HERO` in `src/pages/home.tsx`).
 - **Then** "Questions we're asking" lists every question, in `order`, as a link to `/questions/<slug>/`.
 - **Then** "Latest" renders up to ten items from `buildFeed` (`src/labs/feed.ts`) with the `Feed` component, newest
-  first. Notes are dated by `date`; projects by `updated` ("Updated …"); projects with no date come last. Each row
+  first. Dates are coarse: a note shows the month it was written; a project shows its `period`, when the bulk of the work
+  was done. Sorted newest first by month (a project by the end of its period; projects before notes at the same
+  month); projects with no period come last. Each row
   shows its date and kind, then its title (`<h3>`), summary, stage (projects), and "Question: …" linking to the
   first question that lists it (for a note: lists the note, or else lists one of its projects). Links to
   `/projects/` and `/notes/` follow.

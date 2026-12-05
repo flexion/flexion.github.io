@@ -12,10 +12,10 @@ const learnMore = {
   about: 'We help organizations stay future-ready.',
 }
 
-const project = (slug: string, title: string, stage: Project['stage'], updated?: string): CollectionItem<Project> => ({
+const project = (slug: string, title: string, stage: Project['stage'], period?: string): CollectionItem<Project> => ({
   slug,
   body: '',
-  data: { title, summary: `${title} summary.`, kind: 'tool', stage, people: [], links: [], order: 1, updated, draft: false },
+  data: { title, summary: `${title} summary.`, kind: 'tool', stage, people: [], links: [], order: 1, period: period ? { from: period, to: period } : undefined, draft: false },
 })
 
 const note = (slug: string, date: string): CollectionItem<Note> => ({
@@ -25,7 +25,7 @@ const note = (slug: string, date: string): CollectionItem<Note> => ({
 })
 
 const labs: Labs = {
-  projects: [project('forms', 'Forms', 'experiment', '2026-02-15'), project('iml', 'IML', 'experiment')],
+  projects: [project('forms', 'Forms', 'experiment', '2026-02'), project('iml', 'IML', 'experiment')],
   notes: [note('n4', '2026-04-01'), note('n3', '2026-03-01'), note('n2', '2026-02-01'), note('n1', '2026-01-01')],
 }
 
@@ -78,10 +78,11 @@ describe('Home', () => {
     const html = await render()
     const feed = html.slice(html.indexOf('class="feed"'))
     const at = (s: string) => feed.indexOf(s)
-    // n4 2026-04-01, n3 03-01, Forms updated 02-15, n2 02-01, n1 01-01, IML undated.
+    // By month: n4 2026-04, n3 03, Forms (period 02) before n2 02, n1 01; IML has no period and comes last.
     const order = ['href="/notes/n4/"', 'href="/notes/n3/"', 'href="/projects/forms/"', 'href="/notes/n2/"', 'href="/notes/n1/"', 'href="/projects/iml/"']
     for (let i = 1; i < order.length; i++) expect(at(order[i - 1])).toBeLessThan(at(order[i]))
-    expect(feed).toContain('Updated February 15, 2026')
+    expect(feed).toContain('<time datetime="2026-02">February 2026</time>')
+    expect(feed).not.toContain('Updated')
     expect(feed).toContain('data-stage="experiment"')
     // n4 is listed by the AI question; Forms belongs to the forms question.
     expect(feed).toContain('Question: <a href="/questions/ai/">')

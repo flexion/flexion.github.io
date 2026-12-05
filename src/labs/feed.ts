@@ -1,11 +1,13 @@
 import type { CollectionItem } from '../build/collections'
 import type { Question } from './questions'
 import type { Labs, Stage } from './model'
-import { KIND_LABELS } from './model'
+import { KIND_LABELS, formatPeriod } from './model'
 
-// One reverse-chronological list of projects and notes for the home page.
-// A note is dated when it was written; a project by when the work last
-// changed (`updated`). Projects without a date go last, in their usual order.
+// One reverse-chronological list of projects and notes for the home page,
+// dated coarsely by month. A note is placed by the month it was written; a
+// project by the end of its `period`, when the bulk of the work was done.
+// Projects without a period go last, in their usual order. At the same month,
+// projects come before notes.
 
 export type FeedItem = {
   type: 'project' | 'note'
@@ -14,7 +16,8 @@ export type FeedItem = {
   title: string
   summary: string
   label: string // "Note", or the project's kind
-  date?: string // YYYY-MM-DD
+  month?: string // YYYY-MM, the sort key
+  when?: string // what to show: "November 2026", "2024–2026"…
   stage?: Stage
   question?: { slug: string; text: string }
 }
@@ -36,7 +39,8 @@ export function buildFeed(labs: Labs, questions: CollectionItem<Question>[]): Fe
         title: p.data.title,
         summary: p.data.summary,
         label: KIND_LABELS[p.data.kind],
-        date: p.data.updated,
+        month: p.data.period?.to,
+      when: p.data.period ? formatPeriod(p.data.period) : undefined,
         stage: p.data.stage,
         question: q ? ref(q) : undefined,
       }
@@ -50,7 +54,8 @@ export function buildFeed(labs: Labs, questions: CollectionItem<Question>[]): Fe
         title: n.data.title,
         summary: n.data.summary,
         label: 'Note',
-        date: n.data.date,
+        month: n.data.date.slice(0, 7),
+      when: formatPeriod({ from: n.data.date.slice(0, 7), to: n.data.date.slice(0, 7) }),
         question: q ? ref(q) : undefined,
       }
     }),
@@ -58,8 +63,8 @@ export function buildFeed(labs: Labs, questions: CollectionItem<Question>[]): Fe
   return items
     .map((item, i) => ({ item, i }))
     .sort((a, b) => {
-      const da = a.item.date ?? ''
-      const db = b.item.date ?? ''
+      const da = a.item.month ?? ''
+      const db = b.item.month ?? ''
       if (da !== db) return db.localeCompare(da)
       return a.i - b.i
     })
