@@ -12,7 +12,7 @@ describe('Home', () => {
     const html = await render()
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(html).toMatch(/<h1[^>]*>Flexion Labs<\/h1>/)
-    expect(html).toContain('Flexion Labs is where we share code and notes from our work.')
+    expect(html).toContain('We build software for government agencies.')
   })
 
   test('headings never skip a level', async () => {
