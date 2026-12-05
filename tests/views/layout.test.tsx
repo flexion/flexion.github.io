@@ -65,6 +65,6 @@ describe('Layout', () => {
     )
     expect(html).toContain('<meta name="robots" content="noindex, nofollow"')
     expect(html).toContain('class="preview-banner"')
-    expect(html).toContain('Preview, not final.')
+    expect(html).toContain('This is a preview of proposed changes')
   })
 })

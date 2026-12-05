@@ -42,7 +42,7 @@ Any build whose base path is not `/` is a branch preview (`isPreview` in `src/bu
 preview carries:
 
 - `<meta name="robots" content="noindex, nofollow">`, so search engines don't index drafts, and
-- a "Preview, not final" banner linking to the live site (`src/design/components/preview-banner/`).
+- a banner saying the page is a preview of proposed changes, linking to the live site (`src/design/components/preview-banner/`).
 
 Production builds have neither. Previews are still public: anyone with the URL can open them, and the branch is
 visible in this public repository.

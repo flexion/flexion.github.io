@@ -4,8 +4,7 @@ export function PreviewBanner() {
   return (
     <aside class="preview-banner" aria-label="Preview notice">
       <p>
-        <strong>Preview, not final.</strong> This is a work-in-progress version of Flexion Labs. Its content
-        may be draft or sample. <a href="https://labs.flexion.us/">Go to the live site</a>.
+        This is a preview of proposed changes, not the <a href="https://labs.flexion.us/">live site</a>.
       </p>
     </aside>
   )
