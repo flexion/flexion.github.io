@@ -15,6 +15,7 @@ import { SideNavExamples } from '../design/components/side-nav/examples'
 import { CatalogFilterExamples } from '../design/components/catalog-filter/examples'
 import { SortableTableExamples } from '../design/components/sortable-table/examples'
 import { CopyButtonExamples } from '../design/components/copy-button/examples'
+import { PreviewBannerExamples } from '../design/components/preview-banner/examples'
 
 declare module 'hono/jsx' {
   namespace JSX {
@@ -42,6 +43,7 @@ const NAV_ITEMS = [
   { href: '#catalog-filter', label: 'Catalog filter' },
   { href: '#sortable-table', label: 'Sortable table' },
   { href: '#copy-button', label: 'Copy button' },
+  { href: '#preview-banner', label: 'Preview banner' },
 ]
 
 export function DesignSystem({ config }: { config: SiteConfig }) {
@@ -81,6 +83,7 @@ export function DesignSystem({ config }: { config: SiteConfig }) {
           <CatalogFilterExamples />
           <SortableTableExamples />
           <CopyButtonExamples />
+          <PreviewBannerExamples />
         </div>
       </div>
     </Layout>

@@ -46,4 +46,25 @@ describe('Layout', () => {
     )
     expect(html).toContain('href="/preview/x/design/index.css"')
   })
+
+  test('production builds have no preview banner and no noindex', async () => {
+    const html = await renderToHtml(
+      <Layout title={null} config={config}>
+        <p />
+      </Layout>,
+    )
+    expect(html).not.toContain('noindex')
+    expect(html).not.toContain('preview-banner')
+  })
+
+  test('preview builds carry noindex and a preview banner', async () => {
+    const html = await renderToHtml(
+      <Layout title={null} config={{ basePath: '/preview/x/', buildTime: '2026-04-27T12:00:00Z' }}>
+        <p />
+      </Layout>,
+    )
+    expect(html).toContain('<meta name="robots" content="noindex, nofollow"')
+    expect(html).toContain('class="preview-banner"')
+    expect(html).toContain('This is a preview of proposed changes')
+  })
 })
