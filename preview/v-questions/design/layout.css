@@ -85,13 +85,25 @@
     margin-block-start: var(--space-4);
     max-inline-size: 72rem;
   }
+  .home-intro--lead {
+    font-size: var(--step-1);
+  }
+  .home-questions__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-5);
+    font-size: var(--step-1);
+  }
   .home-questions,
+  .home-feed,
   .home-notes {
     display: grid;
     gap: var(--space-4);
     max-inline-size: 72rem;
   }
   .home-questions > *,
+  .home-feed > *,
   .home-notes > * {
     margin: 0;
   }
