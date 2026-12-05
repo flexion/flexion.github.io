@@ -13,7 +13,7 @@ const pages = [
   'projects/forms/index.html',
   'notes/2026-11-flexcars/index.html',
   'questions/index.html',
-  'questions/ai-held-to-what-is-real/index.html',
+  'questions/limiting-ai-assistants/index.html',
   'notes/index.html',
   'projects/index.html',
 ]

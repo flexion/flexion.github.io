@@ -25,7 +25,7 @@ describe('build smoke', () => {
     'questions/index.html',
     'questions/reaching-people/index.html',
     'questions/reading-documents/index.html',
-    'questions/ai-held-to-what-is-real/index.html',
+    'questions/limiting-ai-assistants/index.html',
     'notes/index.html',
     'projects/index.html',
   ]
@@ -44,11 +44,11 @@ describe('build smoke', () => {
     const home = readFileSync(join(outDir, 'index.html'), 'utf8')
     expect(home).toContain('href="/questions/reaching-people/"')
     expect(home).toContain('href="/questions/reading-documents/"')
-    expect(home).toContain('href="/questions/ai-held-to-what-is-real/"')
+    expect(home).toContain('href="/questions/limiting-ai-assistants/"')
   })
 
   test('the AI question page shows the FlexCARS note and the IML project', () => {
-    const page = readFileSync(join(outDir, 'questions/ai-held-to-what-is-real/index.html'), 'utf8')
+    const page = readFileSync(join(outDir, 'questions/limiting-ai-assistants/index.html'), 'utf8')
     expect(page).toContain('href="/notes/2026-11-flexcars/"')
     expect(page).toContain('href="/projects/iml/"')
   })
