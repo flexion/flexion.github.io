@@ -12,8 +12,20 @@
     margin: 0;
   }
 
+  /* Beats .content-page h3, which would push the title down inside the card. */
   & .item-card__title {
     font-size: var(--step-1);
+    margin: 0;
+  }
+
+  & .item-card__title a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  & .item-card__title a:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
   }
 
   & .item-card__meta {
