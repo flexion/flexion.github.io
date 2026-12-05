@@ -20,32 +20,36 @@ describe('Home', () => {
     for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1)
   })
 
-  test('links to each area inline, in order, under the intro', async () => {
+  test('lists every project in one table, grouped by area in order, with leftovers last', async () => {
     const html = await render()
-    const at = (s: string) => html.indexOf(s)
-    expect(html).toContain('class="home-areas"')
-    expect(at('href="/areas/public-services/"')).toBeGreaterThan(-1)
-    expect(at('href="/areas/public-services/"')).toBeLessThan(at('href="/areas/ai-interaction/"'))
-  })
-
-  test('shows projects and notes in one list, newest first, with links to all projects and notes', async () => {
-    const html = await render()
-    expect(html).toContain('Latest')
-    const feed = html.slice(html.indexOf('class="feed"'))
-    const at = (s: string) => feed.indexOf(s)
-    // By month: Fourth note 2026-12; IML (period 2026-11) before Third note 2026-11; Forms (2026-10) before
-    // Second note 2026-10; First note 2026-09; Messaging and Loose end have no period and come last.
-    const order = ['Fourth note', '>IML<', 'Third note', '>Forms<', 'Second note', 'First note', '>Messaging<', '>Loose end<']
+    const table = html.slice(html.indexOf('class="catalog-table"'))
+    const at = (s: string) => table.indexOf(s)
+    expect(html).toMatch(/id="catalog-heading">What(&#39;|')s here</)
+    const order = ['Public sector open source', '>Messaging<', '>Forms<', 'AI interaction', '>IML<', 'Other projects', '>Loose end<']
     for (let i = 1; i < order.length; i++) expect(at(order[i - 1])).toBeLessThan(at(order[i]))
-    expect(feed).toContain('<time datetime="2026-11">November 2026</time>')
-    expect(feed).not.toContain('Updated')
-    expect(html).toContain('href="/projects/"')
-    expect(html).toContain('href="/notes/"')
+    expect(table).toContain('<th scope="col">Where it stands</th>')
   })
 
-  test('omits the feed when there is nothing to show', async () => {
+  test("shows each project's state, license and period, falling back to the stage promise", async () => {
+    const html = await render()
+    expect(html).toContain('Not in use anywhere.')
+    expect(html).toContain('Apache 2.0')
+    expect(html).toContain('October 2026')
+    expect(html).toContain('Shared as is, with no promise of updates or support.')
+  })
+
+  test('lists the latest notes by date, with a link to all notes', async () => {
+    const html = await render()
+    const notes = html.slice(html.indexOf('class="home-notes"'))
+    expect(notes.indexOf('Fourth note')).toBeLessThan(notes.indexOf('Third note'))
+    expect(notes).toContain('<time datetime="2026-12-01">')
+    expect(notes).toContain('href="/notes/"')
+  })
+
+  test('omits the table and notes when there is nothing to show', async () => {
     const html = await render(config, { projects: [], notes: [] })
-    expect(html).not.toContain('class="feed"')
+    expect(html).not.toContain('class="catalog-table"')
+    expect(html).not.toContain('class="home-notes"')
   })
 
   test('renders the Learn more section with commitment and about teasers', async () => {

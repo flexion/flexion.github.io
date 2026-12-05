@@ -24,7 +24,7 @@ const note = (slug: string, title: string, date: string, projects: string[]): Co
 
 export const labs: Labs = {
   projects: [
-    project('forms', 'Forms', 1, 'experiment', '2026-10'),
+    { ...project('forms', 'Forms', 1, 'experiment', '2026-10'), data: { ...project('forms', 'Forms', 1, 'experiment', '2026-10').data, state: 'An experiment. Not in use anywhere.', license: 'Apache 2.0' } },
     project('messaging', 'Messaging', 2),
     project('iml', 'IML', 10, 'experiment', '2026-11'),
     project('loose', 'Loose end', 20),

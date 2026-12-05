@@ -4,6 +4,8 @@ summary: A draft specification for how an AI model draws a screen and asks servi
 kind: spec
 stage: experiment
 people: [dknesek, bdruth]
+state: "A draft that still changes along with FlexCARS. Not public yet."
+license: "Not decided"
 order: 10
 period: 2026-11
 draft: true

@@ -1,8 +1,9 @@
 import { Layout } from '../design/common/layout'
-import { Feed } from '../design/components/feed'
+import { CatalogTable, type CatalogGroup } from '../design/components/catalog-table'
+import { formatDate } from '../design/components/item-card'
 import { url } from '../build/config'
 import type { Area } from '../labs/areas'
-import { buildFeed } from '../labs/feed'
+import { projectsOf, projectsWithoutArea } from '../labs/areas'
 import type { Labs } from '../labs/model'
 import type { CollectionItem } from '../build/collections'
 import type { SiteConfig } from '../build/config'
@@ -19,7 +20,7 @@ export type HeroContent = {
   }
 }
 
-// The v-workbench hero: plain voice, "we" for Flexion.
+// The v-catalog hero: plain voice, "we" for Flexion.
 export const HOME_HERO = {
   title: 'Flexion Labs',
   intro: [
@@ -27,7 +28,7 @@ export const HOME_HERO = {
   ],
 }
 
-const FEED_LENGTH = 10
+const NOTES_LENGTH = 5
 
 export function Home({
   learnMore,
@@ -40,7 +41,12 @@ export function Home({
   labs: Labs
   config: SiteConfig
 }) {
-  const feed = buildFeed(labs, areas).slice(0, FEED_LENGTH)
+  const groups: CatalogGroup[] = areas
+    .map((a) => ({ title: a.data.title, href: `/areas/${a.slug}/`, projects: projectsOf(a, labs) }))
+    .filter((g) => g.projects.length > 0)
+  const other = projectsWithoutArea(areas, labs)
+  if (other.length > 0) groups.push({ title: 'Other projects', projects: other })
+  const notes = labs.notes.slice(0, NOTES_LENGTH)
   return (
     <Layout title={null} config={config}>
       <section class="home-hero">
@@ -50,26 +56,27 @@ export function Home({
             <p>{p}</p>
           ))}
         </div>
-        {areas.length > 0 ? (
-          <p class="home-areas">
-            Areas:{' '}
-            {areas.map((a, i) => (
-              <>
-                {i > 0 ? ' · ' : null}
-                <a href={url(`/areas/${a.slug}/`, config.basePath)}>{a.data.title}</a>
-              </>
-            ))}
-          </p>
-        ) : null}
       </section>
 
-      {feed.length > 0 ? (
-        <section class="home-feed" aria-labelledby="feed-heading">
-          <h2 id="feed-heading">Latest</h2>
-          <Feed items={feed} basePath={config.basePath} headingLevel={3} />
+      {groups.length > 0 ? (
+        <section class="home-catalog" aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading">What's here</h2>
+          <CatalogTable groups={groups} basePath={config.basePath} />
+        </section>
+      ) : null}
+
+      {notes.length > 0 ? (
+        <section class="home-notes" aria-labelledby="notes-heading">
+          <h2 id="notes-heading">Notes</h2>
+          <ul class="home-notes__list">
+            {notes.map((n) => (
+              <li>
+                <time datetime={n.data.date}>{formatDate(n.data.date)}</time>{' '}
+                <a href={url(`/notes/${n.slug}/`, config.basePath)}>{n.data.title}</a>
+              </li>
+            ))}
+          </ul>
           <p>
-            <a href={url('/projects/', config.basePath)}>All projects &rarr;</a>
-            {' · '}
             <a href={url('/notes/', config.basePath)}>All notes &rarr;</a>
           </p>
         </section>
@@ -97,3 +104,4 @@ export function Home({
     </Layout>
   )
 }
+

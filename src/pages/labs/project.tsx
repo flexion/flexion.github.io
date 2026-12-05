@@ -30,7 +30,8 @@ export function ProjectPage({
           </p>
           <h1>{p.title}</h1>
           <p class="lab-item__summary">{p.summary}</p>
-          <StageTag stage={p.stage} withPromise />
+          {p.state ? <StageTag stage={p.stage} /> : <StageTag stage={p.stage} withPromise />}
+          {p.state ? <p class="lab-item__state">{p.state}</p> : null}
           <Byline people={p.people} label="Contributors:" />
           {p.draft ? <DraftNotice /> : null}
         </header>
@@ -39,6 +40,12 @@ export function ProjectPage({
           <>
             <h2>Where it came from</h2>
             <p>{p.origin}</p>
+          </>
+        ) : null}
+        {p.license ? (
+          <>
+            <h2>License</h2>
+            <p>{p.license}</p>
           </>
         ) : null}
         {p.links.length > 0 ? (

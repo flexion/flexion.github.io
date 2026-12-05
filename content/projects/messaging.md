@@ -4,6 +4,8 @@ summary: A web application for sending personalized text messages, in more than 
 kind: tool
 stage: experiment
 people: [rachelschneiderman, beverly-n, zachrog, bdruth, jherrflexion, rutwikghiya27, uiradev]
+state: "An experiment, not in use anywhere. The code is public."
+license: "Apache 2.0 for Flexion's changes; U.S. Notify is public domain (CC0)"
 order: 2
 period:
   from: 2025-05

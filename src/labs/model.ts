@@ -58,6 +58,8 @@ export type Project = {
   links: LabLink[]
   origin?: string // where it came from, one sentence
   period?: Period // when the bulk of the work was done
+  state?: string // where it stands today, one plain line
+  license?: string // as a reader would say it: "Apache 2.0"
   order: number
   draft: boolean
 }
@@ -96,6 +98,8 @@ export const parseProject = (f: Fields): Project => ({
   links: f.list('links', parseLink),
   origin: f.optionalString('origin'),
   period: parsePeriod(f, 'period'),
+  state: f.optionalString('state'),
+  license: f.optionalString('license'),
   order: f.number('order', 999),
   draft: f.boolean('draft', false),
 })

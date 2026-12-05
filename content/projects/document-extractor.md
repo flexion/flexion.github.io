@@ -4,6 +4,8 @@ summary: A proof of concept that pulls data out of PDFs and images with optical 
 kind: tool
 stage: experiment
 people: [halprin, saquino0827, lrichardson-work, em-herrick, wesley-dean-gsa, samanthannoor, jillcfoley1]
+state: "A proof of concept, no longer being developed. The code is public."
+license: "Public domain (CC0)"
 order: 3
 period:
   from: 2025-03

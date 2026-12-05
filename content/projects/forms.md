@@ -4,6 +4,8 @@ summary: Code for turning paper and PDF forms into accessible web forms, in two 
 kind: tool
 stage: experiment
 people: [danielnaab, ethangardner, kalasgarov, mpflex, JennyRichards-Flexion, jimmoffet, jasnakai, jonadecker]
+state: "An experiment, not in use anywhere. The code and both demos are public."
+license: "Apache 2.0"
 order: 1
 period:
   from: 2024-06
