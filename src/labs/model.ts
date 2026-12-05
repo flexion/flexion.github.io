@@ -22,6 +22,7 @@ export type Project = {
   people: string[] // GitHub logins
   links: LabLink[]
   origin?: string // where it came from, one sentence
+  updated?: string // YYYY-MM-DD: when the work last changed (for a repository, its last push)
   order: number
   draft: boolean
 }
@@ -59,6 +60,7 @@ export const parseProject = (f: Fields): Project => ({
   people: f.stringList('people'),
   links: f.list('links', parseLink),
   origin: f.optionalString('origin'),
+  updated: f.optionalDate('updated'),
   order: f.number('order', 999),
   draft: f.boolean('draft', false),
 })

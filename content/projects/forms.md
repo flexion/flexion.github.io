@@ -5,6 +5,7 @@ kind: tool
 stage: experiment
 people: [danielnaab, ethangardner, kalasgarov, mpflex, JennyRichards-Flexion, jimmoffet, jasnakai, jonadecker]
 order: 1
+updated: 2026-12-04
 origin: Forms Platform began at 10x, a venture studio in the General Services Administration (GSA). GSA stopped funding it in May 2025, and Flexion carried the code on as flexion/forms. Forms Lab is a separate Flexion experiment that builds on that work.
 links:
   - label: Forms Platform

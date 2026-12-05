@@ -5,6 +5,7 @@ kind: spec
 stage: experiment
 people: [dknesek, bdruth]
 order: 10
+updated: 2026-12-04
 draft: true
 origin: Doug Knesek wrote IML, with Brice Ruth, while building FlexCARS, a voice-and-screen assistant prototype at Flexion. FlexCARS is its only implementation.
 ---
