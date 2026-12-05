@@ -12,10 +12,10 @@ const learnMore = {
   about: 'We help organizations stay future-ready.',
 }
 
-const project = (slug: string, title: string, stage: Project['stage']): CollectionItem<Project> => ({
+const project = (slug: string, title: string, stage: Project['stage'], updated?: string): CollectionItem<Project> => ({
   slug,
   body: '',
-  data: { title, summary: `${title} summary.`, kind: 'product', stage, people: [], links: [], order: 1, draft: false },
+  data: { title, summary: `${title} summary.`, kind: 'tool', stage, people: [], links: [], order: 1, updated, draft: false },
 })
 
 const note = (slug: string, date: string): CollectionItem<Note> => ({
@@ -25,7 +25,7 @@ const note = (slug: string, date: string): CollectionItem<Note> => ({
 })
 
 const labs: Labs = {
-  projects: [project('forms', 'Forms', 'experiment'), project('iml', 'IML', 'experiment')],
+  projects: [project('forms', 'Forms', 'experiment', '2026-02-15'), project('iml', 'IML', 'experiment')],
   notes: [note('n4', '2026-04-01'), note('n3', '2026-03-01'), note('n2', '2026-02-01'), note('n1', '2026-01-01')],
 }
 
@@ -58,43 +58,36 @@ const render = (cfg = config, qs = questions) =>
   renderToHtml(<Home learnMore={learnMore} questions={qs} labs={labs} config={cfg} />)
 
 describe('Home', () => {
-  test('renders the site title as the only h1, with the hero in plain words', async () => {
+  test('renders the site title as the only h1, with a short intro', async () => {
     const html = await render()
     expect(html).toMatch(/<h1[^>]*>Flexion Labs<\/h1>/)
     expect(html.match(/<h1/g)).toHaveLength(1)
-    expect(html).toContain('Flexion builds software for government agencies.')
-    expect(html).toContain('Everything here is an experiment.')
+    expect(html).toContain('We build software for government agencies.')
   })
 
-  test('renders one block per question, in order, each linking to its page', async () => {
+  test('lists the questions in order, each linking to its page', async () => {
     const html = await render()
-    expect(html).toMatch(/<h2[^>]*>Questions<\/h2>/)
+    expect(html).toMatch(/<h2[^>]*>Questions we&#39;re asking<\/h2>/)
     const a = html.indexOf('href="/questions/reaching-people/"')
     const b = html.indexOf('href="/questions/ai/"')
     expect(a).toBeGreaterThan(-1)
     expect(b).toBeGreaterThan(a)
-    expect(html).toContain('Friendly forms matter.')
   })
 
-  test('names the projects each question links to, with their stage', async () => {
+  test('shows projects and notes in one list, newest first, each with its question', async () => {
     const html = await render()
-    expect(html).toContain('href="/projects/forms/"')
-    expect(html).toContain('href="/projects/iml/"')
-    expect(html).toContain('data-stage="experiment"')
-  })
-
-  test('says so when a question names no projects', async () => {
-    const html = await render(config, [{ ...questions[0], data: { ...questions[0].data, projects: [] } }])
-    expect(html).toContain('None yet.')
-  })
-
-  test('shows up to three latest notes, newest first', async () => {
-    const html = await render()
-    expect(html).toContain('Latest notes')
-    expect(html).toContain('href="/notes/n4/"')
-    expect(html).toContain('href="/notes/n2/"')
-    expect(html).not.toContain('href="/notes/n1/"')
-    expect(html.indexOf('href="/notes/n4/"')).toBeLessThan(html.indexOf('href="/notes/n3/"'))
+    const feed = html.slice(html.indexOf('class="feed"'))
+    const at = (s: string) => feed.indexOf(s)
+    // n4 2026-04-01, n3 03-01, Forms updated 02-15, n2 02-01, n1 01-01, IML undated.
+    const order = ['href="/notes/n4/"', 'href="/notes/n3/"', 'href="/projects/forms/"', 'href="/notes/n2/"', 'href="/notes/n1/"', 'href="/projects/iml/"']
+    for (let i = 1; i < order.length; i++) expect(at(order[i - 1])).toBeLessThan(at(order[i]))
+    expect(feed).toContain('Updated February 15, 2026')
+    expect(feed).toContain('data-stage="experiment"')
+    // n4 is listed by the AI question; Forms belongs to the forms question.
+    expect(feed).toContain('Question: <a href="/questions/ai/">')
+    expect(feed).toContain('Question: <a href="/questions/reaching-people/">')
+    expect(html).toContain('href="/projects/"')
+    expect(html).toContain('href="/notes/"')
   })
 
   test('renders the Learn more section with commitment and about teasers', async () => {
@@ -110,11 +103,6 @@ describe('Home', () => {
     const html = await render()
     expect(html).not.toContain('Featured work')
     expect(html).not.toContain('home-stats')
-  })
-
-  test('does not show a status on question cards', async () => {
-    const html = await render()
-    expect(html).not.toContain('data-status')
   })
 
   test('prefixes internal links with the base path', async () => {

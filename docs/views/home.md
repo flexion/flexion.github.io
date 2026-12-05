@@ -19,17 +19,16 @@ across preview variants.
 
 ## Behavior
 
-- **When the page loads, then** the hero renders "Flexion Labs" as the page's only `<h1>`, followed by the hero
-  paragraphs.
-- **When there are questions, then** a "Questions" section renders one `QuestionCard` per question in
-  `order`: the question as an `<h3>` linking to `/questions/<slug>/`, its summary, and a "Projects:" line naming the
-  projects it names, each linked and with its stage tag. Cards show no status. A link to `/questions/` follows.
-- **When there are notes, then** a "Latest notes" section renders up to three `NoteCard`s, newest first, and a link to
-  `/notes/`.
-- **When the page loads, then** a "Learn more" section renders two side-by-side teasers, one linking to
-  `/commitment/`, one linking to `https://flexion.us/`. The grid collapses to a single column below 48rem.
-- **Every internal link** is built with `url(path, config.basePath)`, so preview builds link within the preview.
-- The featured labs (`content/featured/`) and the stats strip are not rendered.
+- **When the page loads, then** the hero renders "Flexion Labs" as the only `<h1>` and a one-paragraph intro
+  (`HOME_HERO` in `src/pages/home.tsx`).
+- **Then** "Questions we're asking" lists every question, in `order`, as a link to `/questions/<slug>/`.
+- **Then** "Latest" renders up to ten items from `buildFeed` (`src/labs/feed.ts`) with the `Feed` component, newest
+  first. Notes are dated by `date`; projects by `updated` ("Updated …"); projects with no date come last. Each row
+  shows its date and kind, then its title (`<h3>`), summary, stage (projects), and "Question: …" linking to the
+  first question that lists it (for a note: lists the note, or else lists one of its projects). Links to
+  `/projects/` and `/notes/` follow.
+- **Then** "Learn more" renders the commitment and about-Flexion teasers.
+- Every internal link is built with `url(path, config.basePath)`.
 
 ## Fallbacks
 

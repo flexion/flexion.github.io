@@ -23,9 +23,10 @@ describe('build smoke', () => {
     'projects/iml/index.html',
     'notes/2026-11-flexcars/index.html',
     'questions/index.html',
-    'questions/reaching-people/index.html',
-    'questions/reading-documents/index.html',
-    'questions/limiting-ai-assistants/index.html',
+    'questions/form-as-conversation/index.html',
+    'questions/texting-in-any-language/index.html',
+    'questions/never-retyping/index.html',
+    'questions/sticking-to-the-facts/index.html',
     'notes/index.html',
     'projects/index.html',
   ]
@@ -42,13 +43,13 @@ describe('build smoke', () => {
 
   test('home page links to every question', () => {
     const home = readFileSync(join(outDir, 'index.html'), 'utf8')
-    expect(home).toContain('href="/questions/reaching-people/"')
-    expect(home).toContain('href="/questions/reading-documents/"')
-    expect(home).toContain('href="/questions/limiting-ai-assistants/"')
+    for (const slug of ['form-as-conversation', 'texting-in-any-language', 'never-retyping', 'sticking-to-the-facts']) {
+      expect(home).toContain(`href="/questions/${slug}/"`)
+    }
   })
 
   test('the AI question page shows the FlexCARS note and the IML project', () => {
-    const page = readFileSync(join(outDir, 'questions/limiting-ai-assistants/index.html'), 'utf8')
+    const page = readFileSync(join(outDir, 'questions/sticking-to-the-facts/index.html'), 'utf8')
     expect(page).toContain('href="/notes/2026-11-flexcars/"')
     expect(page).toContain('href="/projects/iml/"')
   })

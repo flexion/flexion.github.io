@@ -62,6 +62,6 @@ describe('content/questions', () => {
   test('every question in the site loads and its references resolve', async () => {
     const root = process.cwd()
     const questions = await loadQuestions(root, await loadLabs(root))
-    expect(questions.map((q) => q.slug)).toEqual(['reaching-people', 'reading-documents', 'limiting-ai-assistants'])
+    expect(questions.map((q) => q.slug)).toEqual(['form-as-conversation', 'texting-in-any-language', 'never-retyping', 'sticking-to-the-facts'])
   })
 })

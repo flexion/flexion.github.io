@@ -1,8 +1,8 @@
 import { Layout } from '../design/common/layout'
-import { QuestionCard } from '../design/components/question-card'
-import { NoteCard } from '../design/components/item-card'
+import { Feed } from '../design/components/feed'
 import { url } from '../build/config'
-import { projectsOf, type Question } from '../labs/questions'
+import type { Question } from '../labs/questions'
+import { buildFeed } from '../labs/feed'
 import type { Labs } from '../labs/model'
 import type { CollectionItem } from '../build/collections'
 import type { SiteConfig } from '../build/config'
@@ -24,11 +24,11 @@ export type HeroContent = {
 export const HOME_HERO = {
   title: 'Flexion Labs',
   paragraphs: [
-    'Flexion builds software for government agencies. Flexion Labs is where we publish code and notes from that work.',
-    "We've grouped the projects and notes by the question each one relates to. Everything here is an experiment.",
-  ],}
+    "We build software for government agencies. This is the code we've opened up from that work, the AI experiments we're running now, and the questions behind them.",
+  ],
+}
 
-const LATEST_NOTES = 3
+const FEED_LENGTH = 10
 
 export function Home({
   learnMore,
@@ -41,39 +41,38 @@ export function Home({
   labs: Labs
   config: SiteConfig
 }) {
-  const latest = labs.notes.slice(0, LATEST_NOTES)
+  const feed = buildFeed(labs, questions).slice(0, FEED_LENGTH)
   return (
     <Layout title={null} config={config}>
       <section class="home-hero">
         <h1>{HOME_HERO.title}</h1>
-        <div class="home-intro">
+        <div class="home-intro home-intro--lead">
           {HOME_HERO.paragraphs.map((p) => (
             <p>{p}</p>
           ))}
         </div>
       </section>
 
-      <section class="home-questions" aria-labelledby="questions-heading">
-        <h2 id="questions-heading">Questions</h2>
-        <div class="question-list">
-          {questions.map((q) => (
-            <QuestionCard question={q} projects={projectsOf(q.data, labs)} basePath={config.basePath} headingLevel={3} />
-          ))}
-        </div>
-        <p>
-          <a href={url('/questions/', config.basePath)}>All questions &rarr;</a>
-        </p>
-      </section>
-
-      {latest.length > 0 ? (
-        <section class="home-notes" aria-labelledby="notes-heading">
-          <h2 id="notes-heading">Latest notes</h2>
-          <div class="item-list">
-            {latest.map((n) => (
-              <NoteCard note={n} basePath={config.basePath} headingLevel={3} />
+      {questions.length > 0 ? (
+        <section class="home-questions" aria-labelledby="questions-heading">
+          <h2 id="questions-heading">Questions we're asking</h2>
+          <ul class="home-questions__list">
+            {questions.map((q) => (
+              <li>
+                <a href={url(`/questions/${q.slug}/`, config.basePath)}>{q.data.question}</a>
+              </li>
             ))}
-          </div>
+          </ul>
+        </section>
+      ) : null}
+
+      {feed.length > 0 ? (
+        <section class="home-feed" aria-labelledby="feed-heading">
+          <h2 id="feed-heading">Latest</h2>
+          <Feed items={feed} basePath={config.basePath} />
           <p>
+            <a href={url('/projects/', config.basePath)}>All projects &rarr;</a>
+            {' · '}
             <a href={url('/notes/', config.basePath)}>All notes &rarr;</a>
           </p>
         </section>
