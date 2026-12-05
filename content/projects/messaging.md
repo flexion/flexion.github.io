@@ -1,7 +1,7 @@
 ---
 title: Messaging
 summary: A web application for sending personalized text messages, in more than 30 languages.
-kind: product
+kind: tool
 stage: experiment
 people: [rachelschneiderman, beverly-n, zachrog, bdruth, jherrflexion, rutwikghiya27, uiradev]
 order: 2

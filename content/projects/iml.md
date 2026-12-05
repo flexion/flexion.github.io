@@ -17,7 +17,7 @@ what the person pressed. In SIML (Service Interaction Markup Language), the mode
 records.
 
 The host program declares which names the model may use and teaches them to it. It checks every line the model writes
-and drops anything it does not recognize. When an action needs a person's consent, only that person's own press
+against that list. When an action needs a person's consent, only that person's own press
 counts as a yes. The specification does not depend on FlexCARS, so someone else could implement it.
 
 IML has no version number yet and changes along with FlexCARS. It is in a private repository while we decide how to

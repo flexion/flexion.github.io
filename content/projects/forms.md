@@ -1,7 +1,7 @@
 ---
 title: Forms
 summary: Code for turning paper and PDF forms into accessible web forms, in two repositories, Forms Platform and Forms Lab.
-kind: product
+kind: tool
 stage: experiment
 people: [danielnaab, ethangardner, kalasgarov, mpflex, JennyRichards-Flexion, jimmoffet, jasnakai, jonadecker]
 order: 1

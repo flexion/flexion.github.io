@@ -1,7 +1,7 @@
 ---
 title: Document Extractor
 summary: A proof of concept that pulls data out of PDFs and images with optical character recognition (OCR) and AI models.
-kind: product
+kind: tool
 stage: experiment
 people: [halprin, saquino0827, lrichardson-work, em-herrick, wesley-dean-gsa, samanthannoor, jillcfoley1]
 order: 3
