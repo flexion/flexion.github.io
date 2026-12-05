@@ -46,7 +46,7 @@ export function Home({
     <Layout title={null} config={config}>
       <section class="home-hero">
         <h1>{HOME_HERO.title}</h1>
-        <div class="home-intro">
+        <div class="home-intro home-intro--lead">
           {HOME_HERO.intro.map((p) => (
             <p>{p}</p>
           ))}
