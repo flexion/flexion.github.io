@@ -20,8 +20,12 @@ describe('build smoke', () => {
   const expectedPaths = [
     'index.html',
     'commitment/index.html',
+    'projects/index.html',
     'projects/iml/index.html',
+    'notes/index.html',
     'notes/2026-11-flexcars/index.html',
+    'areas/public-services/index.html',
+    'areas/ai-interaction/index.html',
   ]
 
   for (const path of expectedPaths) {
@@ -33,6 +37,19 @@ describe('build smoke', () => {
       expect(content.length).toBeGreaterThan(100)
     })
   }
+
+  test('home shows each area and the latest note', () => {
+    const html = readFileSync(join(outDir, 'index.html'), 'utf8')
+    expect(html).toContain('href="/areas/public-services/"')
+    expect(html).toContain('href="/areas/ai-interaction/"')
+    expect(html).toContain('href="/notes/2026-11-flexcars/"')
+  })
+
+  test('the AI interaction area lists IML and the FlexCARS note', () => {
+    const html = readFileSync(join(outDir, 'areas/ai-interaction/index.html'), 'utf8')
+    expect(html).toContain('href="/projects/iml/"')
+    expect(html).toContain('href="/notes/2026-11-flexcars/"')
+  })
 
   test('does not produce a work directory', () => {
     const workDir = join(outDir, 'work')

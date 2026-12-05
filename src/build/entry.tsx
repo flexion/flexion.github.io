@@ -4,9 +4,13 @@ import { renderToHtml } from './render'
 import { createConfig, getBasePath } from './config'
 import { loadCatalog } from '../catalog/load'
 import { loadHero } from './hero'
-import { loadFeatured } from './featured'
 import { allRoutes } from './routes'
 import { loadLabs, type Labs } from '../labs/model'
+import { loadAreas, type Area } from '../labs/areas'
+import type { CollectionItem } from './collections'
+import { AreaPage } from '../pages/labs/area'
+import { ProjectsIndex } from '../pages/labs/projects-index'
+import { NotesIndex } from '../pages/labs/notes-index'
 import { ProjectPage } from '../pages/labs/project'
 import { NotePage } from '../pages/labs/note'
 import { Home } from '../pages/home'
@@ -35,25 +39,25 @@ export async function buildSite(options: BuildOptions): Promise<void> {
     buildTime: now.toISOString(),
   }
 
-  const [catalog, hero, featured, labs] = await Promise.all([
+  const [catalog, hero, labs] = await Promise.all([
     loadCatalog(rootDir),
     loadHero(rootDir),
-    loadFeatured(rootDir),
     loadLabs(rootDir),
   ])
+  const areas = await loadAreas(rootDir, labs.projects.map((p) => p.slug))
   const commitmentBody = await loadContentBody(
     join(rootDir, 'content', 'commitment.md'),
   )
 
-  const routes = allRoutes(catalog, labs)
+  const routes = allRoutes(catalog, labs, areas)
 
   for (const route of routes) {
     const html = await render(
       route,
       catalog,
       hero,
-      featured,
       labs,
+      areas,
       commitmentBody,
       config,
       now,
@@ -87,15 +91,15 @@ async function render(
   route: ReturnType<typeof allRoutes>[number],
   catalog: Awaited<ReturnType<typeof loadCatalog>>,
   hero: Awaited<ReturnType<typeof loadHero>>,
-  featured: Awaited<ReturnType<typeof loadFeatured>>,
   labs: Labs,
+  areas: CollectionItem<Area>[],
   commitmentBody: string,
   config: { basePath: string; buildTime: string },
   now: Date,
 ): Promise<string> {
   switch (route.view) {
     case 'home':
-      return renderToHtml(<Home hero={hero} featured={featured} config={config} />)
+      return renderToHtml(<Home learnMore={hero.learnMore} areas={areas} labs={labs} config={config} />)
     case 'work-index':
       return renderToHtml(<WorkIndex catalog={catalog} config={config} />)
     case 'health':
@@ -111,6 +115,14 @@ async function render(
       return renderToHtml(<Commitment body={commitmentBody} config={config} />)
     case 'design-system':
       return renderToHtml(<DesignSystem config={config} />)
+    case 'projects-index':
+      return renderToHtml(<ProjectsIndex areas={areas} labs={labs} config={config} />)
+    case 'notes-index':
+      return renderToHtml(<NotesIndex labs={labs} config={config} />)
+    case 'area': {
+      const area = areas.find((a) => a.slug === route.slug)!
+      return renderToHtml(<AreaPage area={area} labs={labs} config={config} />)
+    }
     case 'project': {
       const project = labs.projects.find((p) => p.slug === route.slug)!
       return renderToHtml(<ProjectPage project={project} labs={labs} config={config} />)

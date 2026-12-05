@@ -4,7 +4,8 @@ Prose lives in `content/`. Every file is markdown with optional YAML front-matte
 
 ## Files
 
-- **`content/home.md`** — front-matter only, carrying `hero` and `intro` for the home page.
+- **`content/home.md`** — front-matter only, carrying `hero` and `intro` for the home page. The v-workbench home page
+  uses only its `learnMore` text; its hero is `HOME_HERO` in `src/pages/home.tsx`.
 - **`content/commitment.md`** — the full open source commitment. Front-matter: `title`. Body rendered into `/commitment/`.
 - **`content/about.md`** — Flexion Labs' about page. Front-matter: `title`. Body rendered into `/about/`.
 - **`content/work/<slug>.md`** — per-repo overlays for detail pages. Front-matter: `title`, `summary`. Body renders into the detail page's main content.

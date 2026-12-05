@@ -1,5 +1,8 @@
 # Featured content
 
+> In the v-workbench preview the home page shows areas (`docs/labs-content.md`) instead of featured labs. The loader
+> and the `LabCard` component remain, unused by any page.
+
 The home page showcases three Flexion Solutions offerings as "featured labs". Each lab is one markdown file in `content/featured/`, with curated content independent of the repo catalog.
 
 ## Content type

@@ -1,10 +1,14 @@
-import { raw } from 'hono/html'
 import { Layout } from '../design/common/layout'
-import { LabCard } from '../design/components/lab-card'
+import { AreaSection } from '../design/components/area-section'
+import { NoteCard } from '../design/components/item-card'
 import { url } from '../build/config'
-import type { FeaturedLab } from '../build/featured'
+import { projectsOf, type Area } from '../labs/areas'
+import type { Labs } from '../labs/model'
+import type { CollectionItem } from '../build/collections'
 import type { SiteConfig } from '../build/config'
 
+// Read from content/home.md by src/build/hero.ts. This variant uses only
+// `learnMore`; its hero is HOME_HERO below.
 export type HeroContent = {
   title: string
   subtitle: string
@@ -15,51 +19,71 @@ export type HeroContent = {
   }
 }
 
+// The v-workbench hero: plain voice, "we" for Flexion.
+export const HOME_HERO = {
+  title: 'Flexion Labs',
+  intro: [
+    'This is where we show how we work. Some of what is here grew out of our work for public agencies and is ready to use. Some is newer and rougher: experiments, often with AI, that we write down as we go.',
+    'Every page says how far along it is.',
+  ],
+}
+
+const LATEST_NOTES = 3
+
 export function Home({
-  hero,
-  featured,
+  learnMore,
+  areas,
+  labs,
   config,
 }: {
-  hero: HeroContent
-  featured: FeaturedLab[]
+  learnMore: HeroContent['learnMore']
+  areas: CollectionItem<Area>[]
+  labs: Labs
   config: SiteConfig
 }) {
+  const latest = labs.notes.slice(0, LATEST_NOTES)
   return (
     <Layout title={null} config={config}>
       <section class="home-hero">
-        <h1>{hero.title}</h1>
-        {hero.subtitle ? (
-          <h2>{hero.subtitle}</h2>
-        ) : null}
-        {hero.intro ? (
-          <div class="home-intro">{raw(hero.intro)}</div>
-        ) : null}
-      </section>
-
-      <section class="home-featured" aria-labelledby="featured-heading">
-        <div class="home-featured__header">
-          <h2 id="featured-heading">Featured work</h2>
-        </div>
-        <div class="home-featured__list">
-          {featured.map((lab) => (
-            <LabCard lab={lab} basePath={config.basePath} />
+        <h1>{HOME_HERO.title}</h1>
+        <div class="home-intro">
+          {HOME_HERO.intro.map((p) => (
+            <p>{p}</p>
           ))}
         </div>
       </section>
+
+      {areas.map((area) => (
+        <AreaSection area={area} projects={projectsOf(area, labs)} basePath={config.basePath} headingLevel={2} />
+      ))}
+
+      {latest.length > 0 ? (
+        <section class="home-notes" aria-labelledby="notes-heading">
+          <h2 id="notes-heading">Latest notes</h2>
+          <div class="item-list">
+            {latest.map((n) => (
+              <NoteCard note={n} basePath={config.basePath} headingLevel={3} />
+            ))}
+          </div>
+          <p>
+            <a href={url('/notes/', config.basePath)}>All notes &rarr;</a>
+          </p>
+        </section>
+      ) : null}
 
       <section class="home-learn-more" aria-labelledby="learn-more-heading">
         <h2 id="learn-more-heading">Learn more</h2>
         <div class="home-learn-more__grid">
           <article class="home-learn-more__item">
             <h3>Our open source commitment</h3>
-            <p>{hero.learnMore.commitment}</p>
+            <p>{learnMore.commitment}</p>
             <p>
               <a href={url('/commitment/', config.basePath)}>Read our commitment &rarr;</a>
             </p>
           </article>
           <article class="home-learn-more__item">
             <h3>About Flexion</h3>
-            <p>{hero.learnMore.about}</p>
+            <p>{learnMore.about}</p>
             <p>
               <a href="https://flexion.us/" rel="noopener external">Learn about Flexion &rarr;</a>
             </p>
