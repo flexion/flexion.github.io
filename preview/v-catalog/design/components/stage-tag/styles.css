@@ -1,0 +1,37 @@
+.stage-tag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+
+  & .stage-tag__label {
+    padding: 0.1em 0.5em;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    background: var(--color-surface-alt);
+    color: var(--color-ink);
+  }
+
+  & .stage-tag__promise {
+    color: var(--color-ink-subtle);
+  }
+
+  &[data-stage="playground"] .stage-tag__label { background: var(--color-butter); color: var(--color-midnight); }
+  &[data-stage="experiment"] .stage-tag__label { background: var(--color-melon); color: var(--color-midnight); }
+  &[data-stage="incubating"] .stage-tag__label { background: var(--color-lilac); color: var(--color-midnight); }
+  &[data-stage="supported"] .stage-tag__label { background: var(--color-lapis); color: var(--color-snow); }
+  &[data-stage="retired"] .stage-tag__label { background: var(--color-midnight); color: var(--color-snow); }
+}
+
+.draft-notice {
+  border-inline-start: 4px solid var(--color-butter);
+  padding: var(--space-2) var(--space-4);
+  background: color-mix(in srgb, var(--color-butter) 20%, var(--color-snow));
+  font-size: var(--step--1);
+}
+
+.byline {
+  color: var(--color-ink-subtle);
+  font-size: var(--step--1);
+}
