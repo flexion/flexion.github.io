@@ -20,6 +20,8 @@ describe('build smoke', () => {
   const expectedPaths = [
     'index.html',
     'commitment/index.html',
+    'projects/iml/index.html',
+    'notes/2026-11-flexcars/index.html',
   ]
 
   for (const path of expectedPaths) {

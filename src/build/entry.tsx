@@ -6,6 +6,9 @@ import { loadCatalog } from '../catalog/load'
 import { loadHero } from './hero'
 import { loadFeatured } from './featured'
 import { allRoutes } from './routes'
+import { loadLabs, type Labs } from '../labs/model'
+import { ProjectPage } from '../pages/labs/project'
+import { NotePage } from '../pages/labs/note'
 import { Home } from '../pages/home'
 import { WorkIndex } from '../pages/work/index'
 import { WorkDetail } from '../pages/work/detail'
@@ -32,16 +35,17 @@ export async function buildSite(options: BuildOptions): Promise<void> {
     buildTime: now.toISOString(),
   }
 
-  const [catalog, hero, featured] = await Promise.all([
+  const [catalog, hero, featured, labs] = await Promise.all([
     loadCatalog(rootDir),
     loadHero(rootDir),
     loadFeatured(rootDir),
+    loadLabs(rootDir),
   ])
   const commitmentBody = await loadContentBody(
     join(rootDir, 'content', 'commitment.md'),
   )
 
-  const routes = allRoutes(catalog)
+  const routes = allRoutes(catalog, labs)
 
   for (const route of routes) {
     const html = await render(
@@ -49,6 +53,7 @@ export async function buildSite(options: BuildOptions): Promise<void> {
       catalog,
       hero,
       featured,
+      labs,
       commitmentBody,
       config,
       now,
@@ -83,6 +88,7 @@ async function render(
   catalog: Awaited<ReturnType<typeof loadCatalog>>,
   hero: Awaited<ReturnType<typeof loadHero>>,
   featured: Awaited<ReturnType<typeof loadFeatured>>,
+  labs: Labs,
   commitmentBody: string,
   config: { basePath: string; buildTime: string },
   now: Date,
@@ -105,6 +111,14 @@ async function render(
       return renderToHtml(<Commitment body={commitmentBody} config={config} />)
     case 'design-system':
       return renderToHtml(<DesignSystem config={config} />)
+    case 'project': {
+      const project = labs.projects.find((p) => p.slug === route.slug)!
+      return renderToHtml(<ProjectPage project={project} labs={labs} config={config} />)
+    }
+    case 'note': {
+      const note = labs.notes.find((n) => n.slug === route.slug)!
+      return renderToHtml(<NotePage note={note} labs={labs} config={config} />)
+    }
     case 'work-detail': {
       const entry = catalog.find((e) => e.name === route.slug)!
       return renderToHtml(<WorkDetail entry={entry} catalog={catalog} now={now} config={config} />)

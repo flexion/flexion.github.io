@@ -9,6 +9,9 @@ const pages = [
   'index.html',
   'commitment/index.html',
   'design-system/index.html',
+  'projects/iml/index.html',
+  'projects/forms/index.html',
+  'notes/2026-11-flexcars/index.html',
 ]
 
 describe('axe-core a11y scan', () => {

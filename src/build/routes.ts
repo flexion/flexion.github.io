@@ -1,12 +1,13 @@
 import type { Catalog } from '../catalog/types'
+import type { Labs } from '../labs/model'
 
 export type Route = {
   path: string // always starts with "/" and ends with "/"
-  view: 'home' | 'work-index' | 'work-detail' | 'health' | 'commitment' | 'design-system'
+  view: 'home' | 'work-index' | 'work-detail' | 'health' | 'commitment' | 'design-system' | 'project' | 'note'
   slug?: string
 }
 
-export function allRoutes(catalog: Catalog): Route[] {
+export function allRoutes(catalog: Catalog, labs: Labs = { projects: [], notes: [] }): Route[] {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const _catalog = catalog
   const routes: Route[] = [
@@ -22,5 +23,7 @@ export function allRoutes(catalog: Catalog): Route[] {
   //   if (entry.hidden) continue
   //   routes.push({ path: `/work/${entry.name}/`, view: 'work-detail', slug: entry.name })
   // }
+  for (const p of labs.projects) routes.push({ path: `/projects/${p.slug}/`, view: 'project', slug: p.slug })
+  for (const n of labs.notes) routes.push({ path: `/notes/${n.slug}/`, view: 'note', slug: n.slug })
   return routes
 }

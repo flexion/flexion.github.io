@@ -7,6 +7,7 @@ This directory explains how the site behaves and how to work in it. It is writte
 - **`views/`** — one file per page describing its behavior; maps to `src/web/pages/` and `tests/views/`.
 - **`catalog.md`** — what the catalog is, how it's assembled, and how to change it.
 - **`content.md`** — how to author prose: hero, commitment, about, per-repo overlays.
+- **`labs-content.md`** — the Labs projects and notes collections, and their pages.
 - **`content-collections.md`** — the generic loader for folders of markdown items (`content/<name>/*.md`).
 - **`stewardship.md`** — tier definitions and how the health checks are evaluated.
 - **`deployment.md`** — branch previews, production, the gh-pages layout, and the CNAME.
