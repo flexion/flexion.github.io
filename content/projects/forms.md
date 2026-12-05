@@ -1,10 +1,11 @@
 ---
 title: Forms
-summary: Digitize forms to create modern, accessible experiences for public outreach, with automation and integration options.
+summary: Code for turning paper and PDF forms into accessible web forms, in two repositories, Forms Platform and Forms Lab.
 kind: product
-stage: supported
+stage: experiment
+people: [danielnaab, ethangardner, kalasgarov, mpflex, JennyRichards-Flexion, jimmoffet, jasnakai, jonadecker]
 order: 1
-origin: Forms emerged from work done for the General Services Administration's (GSA) 10x program.
+origin: Forms Platform began at 10x, a venture studio in the General Services Administration (GSA). GSA stopped funding it in May 2025, and Flexion carried the code on as flexion/forms. Forms Lab is a separate Flexion experiment that builds on that work.
 links:
   - label: Forms Platform
     url: https://10x-forms.labs.flexion.us/
@@ -20,5 +21,10 @@ links:
     kind: repo
 ---
 
-Forms turns paper and PDF forms into simple, accessible, conformant web forms. Agencies can automate what happens
-after someone submits and connect the results to the systems they already run.
+Forms Platform lets program office staff build web forms in the browser without writing code. A form builder puts a
+form together from tested interface patterns, and the public fills it in as a guided interview, a few questions at a
+time.
+
+Forms Lab tries large language models (LLMs) at several steps of converting a form. They pull the fields out of a
+PDF, turn those fields into a form definition, and help a person fill in a form by conversation. Each form is a JSON
+file kept in a git repository, so every change has a history and can be reviewed before it is published.

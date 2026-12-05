@@ -1,37 +1,27 @@
 ---
-title: Can an assistant be held to what it has been told?
+title: "FlexCARS: a voice assistant prototype"
 date: 2026-11-12
-summary: We built a voice-and-screen assistant that may only draw from a fixed catalog and ask for real data, then wrote down the rules it follows as a specification.
-question: Can an AI assistant that talks and draws screens be held to what is real, so that with nothing set up it says so instead of inventing?
+summary: Doug Knesek built FlexCARS, an assistant that answers spoken questions by drawing screens, and demoed it at Flexcelerate.
 status: exploring
 people: [dknesek, bdruth]
 projects: [iml]
 draft: true
 ---
 
-## What we did
+FlexCARS is a prototype assistant that Doug Knesek built at Flexion, with Brice Ruth. You ask it a question by voice
+or by typing. It answers out loud and builds a screen for that question.
 
-We built FlexCARS, a prototype assistant you can talk to. As it answers, the model writes lines in a small markup
-and the page renders each one from a fixed catalog of screen components. When it needs facts, it asks the services
-set up for it through a second markup. It knows only what those services supply, the documents about its owner, and
-what it has been told to remember. With nothing set up, it says so, and invents nothing.
+The screen is made from a fixed set of components. The model picks components by writing short lines of markup, and
+the page draws them. When the model needs facts, it asks the services connected to FlexCARS through a second markup.
+It works only from what those services return, documents about its owner, and things it has been asked to remember.
+If no services are connected, it says so.
 
-A person arrives with a question and gets a screen shaped narrowly to answer it. Questions are kept, can be asked
-again for a fresh answer, and a useful answer screen can be kept as a standing view.
+Questions are saved, so you can ask one again later and get a fresh answer. You can also keep an answer screen as a
+standing view.
 
-Doug Knesek demoed it at Flexcelerate on 2026-11-12.
+Doug demoed FlexCARS at Flexcelerate on 2026-11-12.
 
-## What we found
+Doug and Brice wrote the rules FlexCARS follows as a separate specification, the Interaction Markup Language (IML).
+The specification does not depend on FlexCARS, so another system could implement it.
 
-_To be written by the people who built it. This preview leaves the findings blank rather than guessing at them._
-
-## What came out of it
-
-The rules FlexCARS follows became a specification of their own, IML (linked below), written so that any
-system could implement it.
-
-## What's next
-
-- Decide how and where to publish the specification.
-- See whether a second, independent implementation holds up, which would test whether the specification really
-  stands apart from FlexCARS.
+Next, they will decide how and where to publish the specification.

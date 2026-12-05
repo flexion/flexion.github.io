@@ -28,7 +28,7 @@ export function ProjectPage({
           <h1>{p.title}</h1>
           <p class="lab-item__summary">{p.summary}</p>
           <StageTag stage={p.stage} withPromise />
-          <Byline people={p.people} />
+          <Byline people={p.people} label="Contributors:" />
           {p.draft ? <DraftNotice /> : null}
         </header>
         {project.body ? raw(marked.parse(project.body, { async: false }) as string) : null}

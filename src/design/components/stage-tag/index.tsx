@@ -14,16 +14,18 @@ export function StageTag({ stage, withPromise = false }: { stage: Stage; withPro
 export function DraftNotice() {
   return (
     <p class="draft-notice">
-      <strong>Draft.</strong> Written for this preview and not yet reviewed by the people named on it.
+      <strong>Draft.</strong> The people named here have not reviewed this yet.
     </p>
   )
 }
 
-export function Byline({ people }: { people: string[] }) {
+// Notes are written by the people named, so they read "By". Projects credit
+// everyone who committed to the code, so they read "Contributors:".
+export function Byline({ people, label = 'By' }: { people: string[]; label?: 'By' | 'Contributors:' }) {
   if (people.length === 0) return null
   return (
     <p class="byline">
-      By{' '}
+      {label}{' '}
       {people.map((login, i) => (
         <>
           {i > 0 ? (i === people.length - 1 ? ' and ' : ', ') : null}

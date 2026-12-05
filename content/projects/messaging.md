@@ -1,15 +1,16 @@
 ---
 title: Messaging
-summary: Text messaging to deliver critical updates to the people an agency serves, in more than 30 languages, with limited data retention.
+summary: A web application for sending personalized text messages, in more than 30 languages.
 kind: product
-stage: supported
+stage: experiment
+people: [rachelschneiderman, beverly-n, zachrog, bdruth, jherrflexion, rutwikghiya27, uiradev]
 order: 2
-origin: Messaging emerged from work done for GSA's Public Benefits Studio.
+origin: Messaging grew out of Flexion's work for GSA's Public Benefits Studio.
 links:
   - label: flexion/flexion-messaging
     url: https://github.com/flexion/flexion-messaging
     kind: repo
 ---
 
-Messaging is an easy-to-use, web-based service for sending personalized text messages. It keeps only the data it
-needs, for as long as it needs it.
+Messaging sends personalized text messages to the people an organization serves. Staff write and send messages from
+a web dashboard, and messages can go out in more than 30 languages. It keeps message data only for a short time.

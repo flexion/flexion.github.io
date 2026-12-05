@@ -12,11 +12,11 @@ Something durable people can use or read. Pages at `/projects/<slug>/`.
 | `summary` | yes | One sentence: what it is and who it is for |
 | `kind` | yes | `product`, `tool`, `spec` or `pattern` |
 | `stage` | yes | `playground`, `experiment`, `incubating`, `supported` or `retired`. Each stage's promise is shown on the page (`STAGE_PROMISES`) |
-| `people` | no | GitHub logins, shown as a byline |
+| `people` | no | GitHub logins of everyone who contributed, shown after "Contributors:" |
 | `links` | no | `{label, url, kind}` with kind `demo`, `repo`, `case-study` or `doc` |
 | `origin` | no | One sentence on where it came from |
 | `order` | no | Sort order on lists (default 999) |
-| `draft` | no | `true` shows a "Draft, not yet reviewed by the people named" notice |
+| `draft` | no | `true` shows a notice that the people named have not reviewed it yet |
 
 The body is markdown, rendered on the project page.
 

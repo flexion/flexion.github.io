@@ -95,11 +95,11 @@ export const STAGE_LABELS: Record<Stage, string> = {
 
 // What each stage promises a reader, shown next to the label.
 export const STAGE_PROMISES: Record<Stage, string> = {
-  playground: 'Throwaway. Try it, but expect nothing.',
-  experiment: 'Being tried out. It may change or stop.',
-  incubating: 'Being shaped toward something people can rely on.',
-  supported: 'Maintained. Report problems and expect an answer.',
-  retired: 'No longer maintained. Kept as a record.',
+  playground: 'A quick try that we expect to throw away.',
+  experiment: 'Shared as is, with no promise of updates or support.',
+  incubating: 'We are working to make this something people can use.',
+  supported: 'We maintain this and answer reported problems.',
+  retired: 'No longer maintained, and kept for the record.',
 }
 
 export const KIND_LABELS: Record<Kind, string> = {

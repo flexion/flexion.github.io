@@ -1,10 +1,11 @@
 ---
 title: Document Extractor
-summary: Extract data from PDFs and images for faster application processing, mapped into fields existing systems can use.
+summary: A proof of concept that pulls data out of PDFs and images with optical character recognition (OCR) and AI models.
 kind: product
-stage: supported
+stage: experiment
+people: [halprin, saquino0827, lrichardson-work, em-herrick, wesley-dean-gsa, samanthannoor, jillcfoley1]
 order: 3
-origin: Document Extractor emerged from work done for GSA's Public Benefits Studio.
+origin: Document Extractor grew out of Flexion's work for GSA's Public Benefits Studio.
 links:
   - label: flexion/document-extractor
     url: https://github.com/flexion/document-extractor
@@ -14,5 +15,6 @@ links:
     kind: case-study
 ---
 
-Document Extractor recognizes key data fields in uploaded documents and turns them into structured data, so staff
-spend less time retyping and more time deciding.
+Document Extractor takes an uploaded document, finds its key fields, and turns them into structured data that
+another system could import. It has a Python backend and a web front end, and deploys to Amazon Web Services (AWS)
+with Terraform. Its README says it is no longer being developed.
