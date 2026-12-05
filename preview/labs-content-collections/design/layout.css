@@ -4,6 +4,10 @@
     grid-template-rows: auto auto 1fr auto;
     min-block-size: 100vh;
   }
+  /* Preview builds add a banner above the header; keep <main> on the growing row. */
+  body:has(> .preview-banner) {
+    grid-template-rows: auto auto auto 1fr auto;
+  }
   body::before {
     content: '';
     display: block;
