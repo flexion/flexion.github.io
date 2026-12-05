@@ -4,11 +4,16 @@ import { renderToHtml } from './render'
 import { createConfig, getBasePath } from './config'
 import { loadCatalog } from '../catalog/load'
 import { loadHero } from './hero'
-import { loadFeatured } from './featured'
 import { allRoutes } from './routes'
 import { loadLabs, type Labs } from '../labs/model'
 import { ProjectPage } from '../pages/labs/project'
 import { NotePage } from '../pages/labs/note'
+import { NotesIndex } from '../pages/labs/notes-index'
+import { ProjectsIndex } from '../pages/labs/projects-index'
+import { QuestionPage } from '../pages/questions/question'
+import { QuestionsIndex } from '../pages/questions/index'
+import { loadQuestions, type Question } from '../labs/questions'
+import type { CollectionItem } from './collections'
 import { Home } from '../pages/home'
 import { WorkIndex } from '../pages/work/index'
 import { WorkDetail } from '../pages/work/detail'
@@ -35,25 +40,25 @@ export async function buildSite(options: BuildOptions): Promise<void> {
     buildTime: now.toISOString(),
   }
 
-  const [catalog, hero, featured, labs] = await Promise.all([
+  const [catalog, hero, labs] = await Promise.all([
     loadCatalog(rootDir),
     loadHero(rootDir),
-    loadFeatured(rootDir),
     loadLabs(rootDir),
   ])
+  const questions = await loadQuestions(rootDir, labs)
   const commitmentBody = await loadContentBody(
     join(rootDir, 'content', 'commitment.md'),
   )
 
-  const routes = allRoutes(catalog, labs)
+  const routes = allRoutes(catalog, labs, questions)
 
   for (const route of routes) {
     const html = await render(
       route,
       catalog,
       hero,
-      featured,
       labs,
+      questions,
       commitmentBody,
       config,
       now,
@@ -87,15 +92,27 @@ async function render(
   route: ReturnType<typeof allRoutes>[number],
   catalog: Awaited<ReturnType<typeof loadCatalog>>,
   hero: Awaited<ReturnType<typeof loadHero>>,
-  featured: Awaited<ReturnType<typeof loadFeatured>>,
   labs: Labs,
+  questions: CollectionItem<Question>[],
   commitmentBody: string,
   config: { basePath: string; buildTime: string },
   now: Date,
 ): Promise<string> {
   switch (route.view) {
     case 'home':
-      return renderToHtml(<Home hero={hero} featured={featured} config={config} />)
+      return renderToHtml(
+        <Home learnMore={hero.learnMore} questions={questions} labs={labs} config={config} />,
+      )
+    case 'questions-index':
+      return renderToHtml(<QuestionsIndex questions={questions} labs={labs} config={config} />)
+    case 'question': {
+      const question = questions.find((q) => q.slug === route.slug)!
+      return renderToHtml(<QuestionPage question={question} labs={labs} config={config} />)
+    }
+    case 'notes-index':
+      return renderToHtml(<NotesIndex labs={labs} config={config} />)
+    case 'projects-index':
+      return renderToHtml(<ProjectsIndex labs={labs} config={config} />)
     case 'work-index':
       return renderToHtml(<WorkIndex catalog={catalog} config={config} />)
     case 'health':

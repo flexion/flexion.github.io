@@ -22,6 +22,12 @@ describe('build smoke', () => {
     'commitment/index.html',
     'projects/iml/index.html',
     'notes/2026-11-flexcars/index.html',
+    'questions/index.html',
+    'questions/reaching-people/index.html',
+    'questions/reading-documents/index.html',
+    'questions/ai-held-to-what-is-real/index.html',
+    'notes/index.html',
+    'projects/index.html',
   ]
 
   for (const path of expectedPaths) {
@@ -33,6 +39,19 @@ describe('build smoke', () => {
       expect(content.length).toBeGreaterThan(100)
     })
   }
+
+  test('home page links to every question', () => {
+    const home = readFileSync(join(outDir, 'index.html'), 'utf8')
+    expect(home).toContain('href="/questions/reaching-people/"')
+    expect(home).toContain('href="/questions/reading-documents/"')
+    expect(home).toContain('href="/questions/ai-held-to-what-is-real/"')
+  })
+
+  test('the AI question page shows the FlexCARS note and the IML project', () => {
+    const page = readFileSync(join(outDir, 'questions/ai-held-to-what-is-real/index.html'), 'utf8')
+    expect(page).toContain('href="/notes/2026-11-flexcars/"')
+    expect(page).toContain('href="/projects/iml/"')
+  })
 
   test('does not produce a work directory', () => {
     const workDir = join(outDir, 'work')

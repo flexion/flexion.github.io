@@ -85,6 +85,16 @@
     margin-block-start: var(--space-4);
     max-inline-size: 72rem;
   }
+  .home-questions,
+  .home-notes {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: 72rem;
+  }
+  .home-questions > *,
+  .home-notes > * {
+    margin: 0;
+  }
   .home-learn-more__grid {
     display: grid;
     gap: var(--space-5);

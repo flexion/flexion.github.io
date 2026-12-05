@@ -12,6 +12,10 @@ const pages = [
   'projects/iml/index.html',
   'projects/forms/index.html',
   'notes/2026-11-flexcars/index.html',
+  'questions/index.html',
+  'questions/ai-held-to-what-is-real/index.html',
+  'notes/index.html',
+  'projects/index.html',
 ]
 
 describe('axe-core a11y scan', () => {
