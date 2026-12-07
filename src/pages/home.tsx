@@ -1,8 +1,8 @@
 import { Layout } from '../design/common/layout'
-import { Feed } from '../design/components/feed'
+import { trialMeta } from '../design/components/item-card'
 import { url } from '../build/config'
 import type { Question } from '../labs/questions'
-import { buildFeed } from '../labs/feed'
+import { trialsFor, type Trial } from '../labs/trials'
 import type { Labs } from '../labs/model'
 import type { CollectionItem } from '../build/collections'
 import type { SiteConfig } from '../build/config'
@@ -19,29 +19,29 @@ export type HeroContent = {
   }
 }
 
-// The hero for the questions variant, kept here rather than in content/home.md
+// The hero for the trials variant, kept here rather than in content/home.md
 // so the shared content stays the same across preview variants.
 export const HOME_HERO = {
   title: 'Flexion Labs',
   paragraphs: [
-    "We build software for government agencies. This is the code we've opened up from that work, the AI experiments we're running now, and the questions behind them.",
+    'We build software for government agencies and non-profits. Some questions keep coming up in that work, so we try to answer them with short trials, usually a few weeks long.',
+    "Here is what we tried, what we learned and what happened next. Some of the code is public. Some belongs to the people we built it for, and we say so.",
   ],
 }
-
-const FEED_LENGTH = 10
 
 export function Home({
   learnMore,
   questions,
+  trials,
   labs,
   config,
 }: {
   learnMore: HeroContent['learnMore']
   questions: CollectionItem<Question>[]
+  trials: CollectionItem<Trial>[]
   labs: Labs
   config: SiteConfig
 }) {
-  const feed = buildFeed(labs, questions).slice(0, FEED_LENGTH)
   return (
     <Layout title={null} config={config}>
       <section class="home-hero">
@@ -53,30 +53,42 @@ export function Home({
         </div>
       </section>
 
-      {questions.length > 0 ? (
-        <section class="home-questions" aria-labelledby="questions-heading">
-          <h2 id="questions-heading">Questions we're asking</h2>
-          <ul class="home-questions__list">
-            {questions.map((q) => (
-              <li>
-                <a href={url(`/questions/${q.slug}/`, config.basePath)}>{q.data.question}</a>
+      <section class="home-trials" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">Questions, and what we tried</h2>
+        <ol class="home-trials__questions">
+          {questions.map((q) => {
+            const tried = trialsFor(q.slug, trials)
+            return (
+              <li class="home-trials__question">
+                <h3>
+                  <a href={url(`/questions/${q.slug}/`, config.basePath)}>{q.data.question}</a>
+                </h3>
+                {tried.length > 0 ? (
+                  <ul class="home-trials__list">
+                    {tried.map((t) => (
+                      <li>
+                        <a href={url(`/trials/${t.slug}/`, config.basePath)}>{t.data.title}</a>
+                        <span class="home-trials__meta">{trialMeta(t.data)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="home-trials__none">No trials written up yet. See the question for related work.</p>
+                )}
               </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+            )
+          })}
+        </ol>
+      </section>
 
-      {feed.length > 0 ? (
-        <section class="home-feed" aria-labelledby="feed-heading">
-          <h2 id="feed-heading">Latest</h2>
-          <Feed items={feed} basePath={config.basePath} />
-          <p>
-            <a href={url('/projects/', config.basePath)}>All projects &rarr;</a>
-            {' · '}
-            <a href={url('/notes/', config.basePath)}>All notes &rarr;</a>
-          </p>
-        </section>
-      ) : null}
+      <section class="home-also" aria-labelledby="also-heading">
+        <h2 id="also-heading">Also here</h2>
+        <p>
+          <a href={url('/projects/', config.basePath)}>Projects</a>: longer-running code that trials draw on
+          ({labs.projects.length}). <a href={url('/notes/', config.basePath)}>Notes</a>: dated write-ups (
+          {labs.notes.length}).
+        </p>
+      </section>
 
       <section class="home-learn-more" aria-labelledby="learn-more-heading">
         <h2 id="learn-more-heading">Learn more</h2>

@@ -3,6 +3,7 @@ import { renderToHtml } from '../../src/build/render'
 import { Home } from '../../src/pages/home'
 import type { Labs, Note, Project } from '../../src/labs/model'
 import type { Question } from '../../src/labs/questions'
+import type { Trial } from '../../src/labs/trials'
 import type { CollectionItem } from '../../src/build/collections'
 
 const config = { basePath: '/', buildTime: '2026-05-01T12:00:00Z' }
@@ -54,41 +55,53 @@ const questions: CollectionItem<Question>[] = [
   },
 ]
 
+const trials: CollectionItem<Trial>[] = [
+  {
+    slug: 'handwriting',
+    body: '',
+    data: {
+      title: 'Reading handwriting',
+      summary: 'We read handwritten pages.',
+      question: 'ai',
+      partner: 'A non-profit',
+      length: 'Three weeks',
+      code: 'not-public',
+      projects: [],
+      links: [],
+      order: 1,
+    },
+  },
+]
+
 const render = (cfg = config, qs = questions) =>
-  renderToHtml(<Home learnMore={learnMore} questions={qs} labs={labs} config={cfg} />)
+  renderToHtml(<Home learnMore={learnMore} questions={qs} trials={trials} labs={labs} config={cfg} />)
 
 describe('Home', () => {
   test('renders the site title as the only h1, with a short intro', async () => {
     const html = await render()
     expect(html).toMatch(/<h1[^>]*>Flexion Labs<\/h1>/)
     expect(html.match(/<h1/g)).toHaveLength(1)
-    expect(html).toContain('We build software for government agencies.')
+    expect(html).toContain('We build software for government agencies and non-profits.')
   })
 
-  test('lists the questions in order, each linking to its page', async () => {
+  test('lists the questions in order, each with its trials and what we know about them', async () => {
     const html = await render()
-    expect(html).toMatch(/<h2[^>]*>Questions we&#39;re asking<\/h2>/)
+    expect(html).toMatch(/<h2[^>]*>Questions, and what we tried<\/h2>/)
     const a = html.indexOf('href="/questions/reaching-people/"')
     const b = html.indexOf('href="/questions/ai/"')
     expect(a).toBeGreaterThan(-1)
     expect(b).toBeGreaterThan(a)
+    const trial = html.indexOf('href="/trials/handwriting/"')
+    expect(trial).toBeGreaterThan(b)
+    expect(html).toContain('A non-profit · Three weeks · Code: not public')
+    expect(html).toContain('No trials written up yet.')
   })
 
-  test('shows projects and notes in one list, newest first, each with its question', async () => {
+  test('links to projects and notes without listing them', async () => {
     const html = await render()
-    const feed = html.slice(html.indexOf('class="feed"'))
-    const at = (s: string) => feed.indexOf(s)
-    // By month: n4 2026-04, n3 03, Forms (period 02) before n2 02, n1 01; IML has no period and comes last.
-    const order = ['href="/notes/n4/"', 'href="/notes/n3/"', 'href="/projects/forms/"', 'href="/notes/n2/"', 'href="/notes/n1/"', 'href="/projects/iml/"']
-    for (let i = 1; i < order.length; i++) expect(at(order[i - 1])).toBeLessThan(at(order[i]))
-    expect(feed).toContain('<time datetime="2026-02">February 2026</time>')
-    expect(feed).not.toContain('Updated')
-    expect(feed).toContain('data-stage="experiment"')
-    // n4 is listed by the AI question; Forms belongs to the forms question.
-    expect(feed).toContain('Question: <a href="/questions/ai/">')
-    expect(feed).toContain('Question: <a href="/questions/reaching-people/">')
     expect(html).toContain('href="/projects/"')
     expect(html).toContain('href="/notes/"')
+    expect(html).not.toContain('class="feed"')
   })
 
   test('renders the Learn more section with commitment and about teasers', async () => {
@@ -109,9 +122,8 @@ describe('Home', () => {
   test('prefixes internal links with the base path', async () => {
     const html = await render({ ...config, basePath: '/preview/v-questions/' })
     expect(html).toContain('href="/preview/v-questions/questions/ai/"')
-    expect(html).toContain('href="/preview/v-questions/projects/forms/"')
-    expect(html).toContain('href="/preview/v-questions/notes/n4/"')
+    expect(html).toContain('href="/preview/v-questions/trials/handwriting/"')
     expect(html).toContain('href="/preview/v-questions/commitment/"')
-    expect(html).not.toMatch(/href="\/(questions|projects|notes|commitment)\//)
+    expect(html).not.toMatch(/href="\/(questions|trials|projects|notes|commitment)\//)
   })
 })

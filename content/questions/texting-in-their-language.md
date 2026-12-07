@@ -1,7 +1,7 @@
 ---
 question: How can an agency reach people by text in the language they read?
 summary: Messaging sends personalized text messages, in more than 30 languages, from a web dashboard.
-order: 2
+order: 5
 projects: [messaging]
 ---
 

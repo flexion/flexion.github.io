@@ -39,15 +39,17 @@ const question: CollectionItem<Question> = {
 
 describe('QuestionPage', () => {
   test('renders the question as the only h1, with its summary and no status', async () => {
-    const html = await renderToHtml(<QuestionPage question={question} labs={labs} config={config} />)
+    const html = await renderToHtml(<QuestionPage question={question} trials={[]} labs={labs} config={config} />)
     expect(html).toMatch(/<h1[^>]*>Can we limit an AI assistant to the screens and data we give it\?<\/h1>/)
     expect(html.match(/<h1/g)).toHaveLength(1)
     expect(html).toContain('Why it matters.')
     expect(html).not.toContain('data-status')
   })
 
-  test('renders the body under So far, then notes, then projects', async () => {
-    const html = await renderToHtml(<QuestionPage question={question} labs={labs} config={config} />)
+  test('renders the body under So far, then trials, notes and projects', async () => {
+    const html = await renderToHtml(<QuestionPage question={question} trials={[]} labs={labs} config={config} />)
+    expect(html.indexOf('>Trials</h2>')).toBeGreaterThan(html.indexOf('>So far</h2>'))
+    expect(html.indexOf('>Notes</h2>')).toBeGreaterThan(html.indexOf('>Trials</h2>'))
     const soFar = html.indexOf('>So far</h2>')
     const tried = html.indexOf('>Notes</h2>')
     const cameOut = html.indexOf('>Projects</h2>')
@@ -59,12 +61,13 @@ describe('QuestionPage', () => {
     expect(html.indexOf('href="/projects/iml/"')).toBeGreaterThan(cameOut)
   })
 
-  test('omits So far when the body is empty, and says when nothing is named', async () => {
+  test('omits So far, notes and projects when empty, and says there are no trials', async () => {
     const empty = { ...question, body: '', data: { ...question.data, projects: [], notes: [] } }
-    const html = await renderToHtml(<QuestionPage question={empty} labs={labs} config={config} />)
+    const html = await renderToHtml(<QuestionPage question={empty} trials={[]} labs={labs} config={config} />)
     expect(html).not.toContain('>So far</h2>')
-    expect(html).toContain('No notes yet.')
-    expect(html).toContain('No projects yet.')
+    expect(html).toContain('No trials yet.')
+    expect(html).not.toContain('>Notes</h2>')
+    expect(html).not.toContain('>Projects</h2>')
   })
 })
 

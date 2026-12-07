@@ -1,7 +1,7 @@
 ---
 question: Could you get a dashboard just by asking for one?
 summary: FlexCARS answers a question with a screen built for it, and can keep that screen as a standing view.
-order: 4
+order: 6
 projects: [iml]
 notes: [2026-11-flexcars]
 ---

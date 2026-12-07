@@ -34,6 +34,9 @@ export function Header({ config }: { config: SiteConfig }) {
             <a href={url('/questions/', config.basePath)}>Questions</a>
           </li>
           <li>
+            <a href={url('/trials/', config.basePath)}>Trials</a>
+          </li>
+          <li>
             <a href={url('/notes/', config.basePath)}>Notes</a>
           </li>
           <li>

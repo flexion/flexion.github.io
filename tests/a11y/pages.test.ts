@@ -14,6 +14,9 @@ const pages = [
   'notes/2026-11-flexcars/index.html',
   'questions/index.html',
   'questions/asking-for-a-dashboard/index.html',
+  'trials/index.html',
+  'trials/scoring-handwritten-stories/index.html',
+  'questions/reading-real-uploads/index.html',
   'notes/index.html',
   'projects/index.html',
 ]

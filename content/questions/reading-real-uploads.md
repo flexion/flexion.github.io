@@ -1,12 +1,12 @@
 ---
 question: How far can OCR and AI models get with real uploads, like scans and photos?
-summary: Document Extractor finds the key fields in an uploaded PDF or image and turns them into structured data.
-order: 3
+summary: People send in what they have, such as a phone photo of a crumpled form or a page written by hand. We've tried reading both.
+order: 1
 projects: [document-extractor]
 ---
 
-Document Extractor takes an uploaded PDF or image and finds its key fields with optical character recognition (OCR)
-and AI models. It turns those fields into structured data that another system could import.
+We've tried this twice, for two very different kinds of paper. For GSA's Public Benefits Studio, we read tax forms
+and military discharge papers, from clean PDFs to photos of crumpled pages. For Canopy Nepal, a non-profit, we read
+stories that students wrote by hand, in English and in Nepali.
 
-It is a proof of concept from Flexion's work for GSA's Public Benefits Studio, and it is no longer being developed.
-The code is public.
+Both times we compared several OCR tools before choosing one, and the best choice was different each time.

@@ -27,6 +27,11 @@ describe('build smoke', () => {
     'questions/texting-in-their-language/index.html',
     'questions/reading-real-uploads/index.html',
     'questions/asking-for-a-dashboard/index.html',
+    'questions/answering-from-event-documents/index.html',
+    'questions/adapting-lessons-without-student-data/index.html',
+    'trials/index.html',
+    'trials/scoring-handwritten-stories/index.html',
+    'trials/conference-guide/index.html',
     'notes/index.html',
     'projects/index.html',
   ]
@@ -40,6 +45,13 @@ describe('build smoke', () => {
       expect(content.length).toBeGreaterThan(100)
     })
   }
+
+  test('home page links to every trial', () => {
+    const home = readFileSync(join(outDir, 'index.html'), 'utf8')
+    for (const slug of ['reading-tax-forms-from-photos', 'scoring-handwritten-stories', 'conference-guide', 'lesson-supports-teachers-approve', 'pulling-fields-from-pdf-forms', 'drafting-a-form-from-policy']) {
+      expect(home).toContain(`href="/trials/${slug}/"`)
+    }
+  })
 
   test('home page links to every question', () => {
     const home = readFileSync(join(outDir, 'index.html'), 'utf8')

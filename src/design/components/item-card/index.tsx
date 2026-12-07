@@ -1,6 +1,7 @@
 import { url } from '../../../build/config'
 import { StageTag } from '../stage-tag'
-import { KIND_LABELS, NOTE_STATUS_LABELS, type Project, type Note } from '../../../labs/model'
+import { KIND_LABELS, NOTE_STATUS_LABELS, formatPeriod, type Project, type Note } from '../../../labs/model'
+import { CODE_LABELS, type Trial } from '../../../labs/trials'
 import type { CollectionItem } from '../../../build/collections'
 
 // Cards for listing Labs projects and notes on index pages. `headingLevel`
@@ -67,4 +68,31 @@ export function formatDate(iso: string): string {
     day: 'numeric',
     timeZone: 'UTC',
   })
+}
+
+// v-trials: who a trial was for, when or how long, and whether its code is public.
+export function trialMeta(t: Trial): string {
+  const when = t.period ? formatPeriod(t.period) : t.length
+  return [t.partner, when, `Code: ${CODE_LABELS[t.code].toLowerCase()}`].filter(Boolean).join(' · ')
+}
+
+export function TrialCard({
+  trial,
+  basePath,
+  headingLevel = 3,
+}: {
+  trial: CollectionItem<Trial>
+  basePath: string
+  headingLevel?: Level
+}) {
+  const t = trial.data
+  return (
+    <article class="item-card item-card--trial">
+      <Heading level={headingLevel}>
+        <a href={url(`/trials/${trial.slug}/`, basePath)}>{t.title}</a>
+      </Heading>
+      <p class="item-card__meta">{trialMeta(t)}</p>
+      <p>{t.summary}</p>
+    </article>
+  )
 }

@@ -2,6 +2,7 @@ import { describe, test, expect } from 'bun:test'
 import { join } from 'node:path'
 import { loadLabs } from '../../src/labs/model'
 import { loadQuestions, projectsOf, notesOf } from '../../src/labs/questions'
+import { loadTrials } from '../../src/labs/trials'
 import { allRoutes } from '../../src/build/routes'
 
 const FIXTURES = join(import.meta.dir, '..', 'fixtures', 'questions')
@@ -62,6 +63,20 @@ describe('content/questions', () => {
   test('every question in the site loads and its references resolve', async () => {
     const root = process.cwd()
     const questions = await loadQuestions(root, await loadLabs(root))
-    expect(questions.map((q) => q.slug)).toEqual(['building-forms-without-code', 'texting-in-their-language', 'reading-real-uploads', 'asking-for-a-dashboard'])
+    expect(questions.map((q) => q.slug)).toEqual([
+      'reading-real-uploads',
+      'building-forms-without-code',
+      'answering-from-event-documents',
+      'adapting-lessons-without-student-data',
+      'texting-in-their-language',
+      'asking-for-a-dashboard',
+    ])
+  })
+
+  test('every trial in the site loads, with the headings, and its references resolve', async () => {
+    const root = process.cwd()
+    const labs = await loadLabs(root)
+    const trials = await loadTrials(root, labs, await loadQuestions(root, labs))
+    expect(trials).toHaveLength(6)
   })
 })

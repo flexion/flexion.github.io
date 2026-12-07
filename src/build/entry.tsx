@@ -13,6 +13,9 @@ import { ProjectsIndex } from '../pages/labs/projects-index'
 import { QuestionPage } from '../pages/questions/question'
 import { QuestionsIndex } from '../pages/questions/index'
 import { loadQuestions, type Question } from '../labs/questions'
+import { loadTrials, type Trial } from '../labs/trials'
+import { TrialPage } from '../pages/trials/trial'
+import { TrialsIndex } from '../pages/trials/index'
 import type { CollectionItem } from './collections'
 import { Home } from '../pages/home'
 import { WorkIndex } from '../pages/work/index'
@@ -46,11 +49,12 @@ export async function buildSite(options: BuildOptions): Promise<void> {
     loadLabs(rootDir),
   ])
   const questions = await loadQuestions(rootDir, labs)
+  const trials = await loadTrials(rootDir, labs, questions)
   const commitmentBody = await loadContentBody(
     join(rootDir, 'content', 'commitment.md'),
   )
 
-  const routes = allRoutes(catalog, labs, questions)
+  const routes = allRoutes(catalog, labs, questions, trials)
 
   for (const route of routes) {
     const html = await render(
@@ -59,6 +63,7 @@ export async function buildSite(options: BuildOptions): Promise<void> {
       hero,
       labs,
       questions,
+      trials,
       commitmentBody,
       config,
       now,
@@ -94,6 +99,7 @@ async function render(
   hero: Awaited<ReturnType<typeof loadHero>>,
   labs: Labs,
   questions: CollectionItem<Question>[],
+  trials: CollectionItem<Trial>[],
   commitmentBody: string,
   config: { basePath: string; buildTime: string },
   now: Date,
@@ -101,13 +107,19 @@ async function render(
   switch (route.view) {
     case 'home':
       return renderToHtml(
-        <Home learnMore={hero.learnMore} questions={questions} labs={labs} config={config} />,
+        <Home learnMore={hero.learnMore} questions={questions} trials={trials} labs={labs} config={config} />,
       )
     case 'questions-index':
       return renderToHtml(<QuestionsIndex questions={questions} labs={labs} config={config} />)
     case 'question': {
       const question = questions.find((q) => q.slug === route.slug)!
-      return renderToHtml(<QuestionPage question={question} labs={labs} config={config} />)
+      return renderToHtml(<QuestionPage question={question} trials={trials} labs={labs} config={config} />)
+    }
+    case 'trials-index':
+      return renderToHtml(<TrialsIndex trials={trials} questions={questions} config={config} />)
+    case 'trial': {
+      const trial = trials.find((t) => t.slug === route.slug)!
+      return renderToHtml(<TrialPage trial={trial} questions={questions} labs={labs} config={config} />)
     }
     case 'notes-index':
       return renderToHtml(<NotesIndex labs={labs} config={config} />)
