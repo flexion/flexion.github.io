@@ -35,12 +35,6 @@ export function ProjectPage({
           {p.draft ? <DraftNotice /> : null}
         </header>
         {project.body ? raw(marked.parse(project.body, { async: false }) as string) : null}
-        {p.origin ? (
-          <>
-            <h2>Where it came from</h2>
-            <p>{p.origin}</p>
-          </>
-        ) : null}
         {p.links.length > 0 ? (
           <>
             <h2>Links</h2>

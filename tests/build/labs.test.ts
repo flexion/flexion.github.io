@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test'
 import { join } from 'node:path'
-import { loadLabs } from '../../src/labs/model'
+import { loadLabs, checkStory } from '../../src/labs/model'
 import { allRoutes } from '../../src/build/routes'
 
 const FIXTURES = join(import.meta.dir, '..', 'fixtures', 'labs')
@@ -35,5 +35,27 @@ describe('formatPeriod', () => {
     expect(formatPeriod({ from: '2026-11', to: '2026-11' })).toBe('November 2026')
     expect(formatPeriod({ from: '2025-03', to: '2025-05' })).toBe('March–May 2025')
     expect(formatPeriod({ from: '2024-06', to: '2026-04' })).toBe('2024–2026')
+  })
+})
+
+describe('checkStory', () => {
+  const body = (...hs: string[]) => hs.map((h) => `## ${h}\n\nText.`).join('\n\n')
+
+  test('accepts the required headings, and the optional ones in order', () => {
+    expect(() => checkStory('a', body('What it does', 'Where it stands'))).not.toThrow()
+    expect(() => checkStory('a', body('Where it came from', 'What it does', 'What we tried', 'Where it stands'))).not.toThrow()
+  })
+
+  test('rejects a missing required heading', () => {
+    expect(() => checkStory('a', body('What it does'))).toThrow('missing the "Where it stands" heading')
+  })
+
+  test('rejects an unknown heading', () => {
+    expect(() => checkStory('a', body('What it does', 'Why it matters', 'Where it stands'))).toThrow('is not one of')
+  })
+
+  test('rejects headings out of order or repeated', () => {
+    expect(() => checkStory('a', body('Where it stands', 'What it does'))).toThrow('in the order')
+    expect(() => checkStory('a', body('What it does', 'What it does', 'Where it stands'))).toThrow('in the order')
   })
 })

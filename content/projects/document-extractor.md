@@ -8,7 +8,6 @@ order: 3
 period:
   from: 2025-03
   to: 2025-05
-origin: Document Extractor grew out of Flexion's work for GSA's Public Benefits Studio.
 links:
   - label: flexion/document-extractor
     url: https://github.com/flexion/document-extractor
@@ -18,6 +17,23 @@ links:
     kind: case-study
 ---
 
+## Where it came from
+
+Document Extractor grew out of Flexion's work for GSA's Public Benefits Studio.
+
+## What it does
+
 Document Extractor takes an uploaded document, finds its key fields, and turns them into structured data that
 another system could import. It has a Python backend and a web front end, and deploys to Amazon Web Services (AWS)
-with Terraform. Its README says it is no longer being developed.
+with Terraform.
+
+## What we tried
+
+The team compared four ways of reading text from images: Tesseract, PaddleOCR, EasyOCR and AWS Textract. They chose
+Textract, which did best on structured data in their tests. They tested W-2s, 1099s and DD214s, as PDFs, as
+screenshots, and as photos of clean and crumpled paper. Flexion's
+[case study](https://flexion.us/case-study/document-extraction-for-faster-processing/) has more.
+
+## Where it stands
+
+A proof of concept. Its README says it is no longer being developed or maintained. The code is public.

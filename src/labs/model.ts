@@ -56,7 +56,6 @@ export type Project = {
   stage: Stage
   people: string[] // GitHub logins
   links: LabLink[]
-  origin?: string // where it came from, one sentence
   period?: Period // when the bulk of the work was done
   order: number
   draft: boolean
@@ -94,7 +93,6 @@ export const parseProject = (f: Fields): Project => ({
   stage: f.oneOf('stage', STAGES),
   people: f.stringList('people'),
   links: f.list('links', parseLink),
-  origin: f.optionalString('origin'),
   period: parsePeriod(f, 'period'),
   order: f.number('order', 999),
   draft: f.boolean('draft', false),
@@ -111,11 +109,34 @@ export const parseNote = (f: Fields): Note => ({
   draft: f.boolean('draft', false),
 })
 
+// v-story: every project body is told under the same headings, in this order.
+// "What it does" and "Where it stands" are required; the others are optional.
+export const STORY_HEADINGS = ['Where it came from', 'What it does', 'What we tried', 'Where it stands'] as const
+const REQUIRED_HEADINGS = ['What it does', 'Where it stands']
+
+export function checkStory(slug: string, body: string): void {
+  const found = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim())
+  const where = `projects/${slug}.md`
+  for (const h of found) {
+    if (!(STORY_HEADINGS as readonly string[]).includes(h)) {
+      throw new Error(`${where}: heading "${h}" is not one of: ${STORY_HEADINGS.join(', ')}`)
+    }
+  }
+  const order = found.map((h) => STORY_HEADINGS.indexOf(h as (typeof STORY_HEADINGS)[number]))
+  for (let i = 1; i < order.length; i++) {
+    if (order[i] <= order[i - 1]) throw new Error(`${where}: headings must appear once each, in the order: ${STORY_HEADINGS.join(', ')}`)
+  }
+  for (const h of REQUIRED_HEADINGS) {
+    if (!found.includes(h)) throw new Error(`${where}: missing the "${h}" heading`)
+  }
+}
+
 export async function loadLabs(rootDir: string): Promise<Labs> {
   const [projects, notes] = await Promise.all([
     loadCollection(rootDir, 'projects', parseProject),
     loadCollection(rootDir, 'notes', parseNote),
   ])
+  for (const p of projects) checkStory(p.slug, p.body)
   projects.sort((a, b) => a.data.order - b.data.order || a.slug.localeCompare(b.slug))
   notes.sort((a, b) => b.data.date.localeCompare(a.data.date))
   assertRefs(refsOf('notes', notes, 'projects', (d) => d.projects), projects.map((p) => p.slug), 'project')

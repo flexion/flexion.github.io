@@ -7,8 +7,13 @@ people: [dknesek, bdruth]
 order: 10
 period: 2026-11
 draft: true
-origin: Doug Knesek wrote IML, with Brice Ruth, while building FlexCARS, a voice-and-screen assistant prototype at Flexion. FlexCARS is its only implementation.
 ---
+
+## Where it came from
+
+Doug Knesek wrote IML, with Brice Ruth, while building FlexCARS, a voice-and-screen assistant prototype at Flexion.
+
+## What it does
 
 IML is a working name for the rules shared by two small languages. A language model writes both, one line at a time,
 while it talks with a person.
@@ -18,8 +23,10 @@ what the person pressed. In SIML (Service Interaction Markup Language), the mode
 records.
 
 The host program declares which names the model may use and teaches them to it. It checks every line the model writes
-against that list. When an action needs a person's consent, only that person's own press
-counts as a yes. The specification does not depend on FlexCARS, so someone else could implement it.
+against that list. When an action needs a person's consent, only that person's own press counts as a yes. The
+specification does not depend on FlexCARS, so someone else could implement it.
 
-IML has no version number yet and changes along with FlexCARS. It is in a private repository while we decide how to
-publish it, and the name could change before then.
+## Where it stands
+
+A draft. FlexCARS is its only implementation so far. IML has no version number yet and changes along with FlexCARS.
+It is in a private repository while we decide how to publish it, and the name could change before then.
