@@ -1,0 +1,57 @@
+.question-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-inline-start: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+
+  & > * {
+    margin: 0;
+  }
+
+  & .question-card__title {
+    font-size: var(--step-1);
+    max-inline-size: 40ch;
+  }
+
+  & .question-card__title a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  & .question-card__title a:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+  }
+
+  & .question-card__summary {
+    max-inline-size: var(--measure-prose);
+  }
+
+  & .question-card__projects {
+    font-size: var(--step--1);
+    color: var(--color-ink-subtle);
+  }
+
+  & .question-card__projects-label {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  & .question-card__project {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1);
+  }
+}
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-inline-size: 72rem;
+}
