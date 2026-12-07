@@ -20,3 +20,8 @@ export function createConfig(env: NodeJS.ProcessEnv = process.env): SiteConfig {
     buildTime: new Date().toISOString(),
   }
 }
+
+// A branch preview is any build served below the site root (see docs/deployment.md).
+export function isPreview(config: Pick<SiteConfig, 'basePath'>): boolean {
+  return config.basePath !== '/'
+}
