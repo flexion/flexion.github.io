@@ -26,5 +26,6 @@
 @import url("./components/item-card/styles.css") layer(components);
 @import url("./components/feed/styles.css") layer(components);
 @import url("./components/question-card/styles.css") layer(components);
+@import url("./components/question-panel/styles.css") layer(components);
 @import url("./common/content-page.css") layer(components);
 @import url("./utilities.css") layer(utilities);
