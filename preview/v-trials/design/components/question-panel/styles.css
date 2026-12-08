@@ -63,6 +63,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
+
+  /* Tiles sit in a grid, so drop the base spacing between list items. */
+  & > li {
+    margin: 0;
+  }
 }
 
 .question-panel__more {
