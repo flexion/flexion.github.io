@@ -3,6 +3,7 @@ title: First try
 summary: What we tried.
 question: q
 for: A non-profit
+sector: non-profit
 length: Three weeks
 code: not-public
 projects: [thing]

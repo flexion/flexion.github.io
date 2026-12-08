@@ -1,0 +1,199 @@
+/* v-trials: a question with its trials, for the home page. */
+.question-panel {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+
+  & > * {
+    margin: 0;
+  }
+}
+
+.question-panel__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+
+  & > * {
+    margin: 0;
+  }
+}
+
+.question-panel__number {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.question-panel__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  max-inline-size: 36ch;
+
+  & a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  & a:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+  }
+}
+
+.question-panel__answer {
+  max-inline-size: var(--measure-prose);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--color-accent);
+  font-size: var(--step-0);
+}
+
+.question-panel__trials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question-panel__more {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+@container (min-width: 48rem) {
+  .question-panel {
+    padding: var(--space-6);
+  }
+  .question-panel__answer,
+  .question-panel__trials,
+  .question-panel__more {
+    margin-inline-start: calc(var(--step-3) * 1.6 + var(--space-4));
+  }
+}
+
+/* One trial: who it was for, what it was, and whether the code is public. */
+.trial-tile {
+  --sector-bg: var(--color-surface-alt);
+  --sector-ink: var(--color-ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  block-size: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-platinum);
+  border-block-start: 4px solid var(--sector-bg);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: box-shadow 120ms ease, transform 120ms ease;
+
+  &[data-sector="agency"] { --sector-bg: var(--color-sky); --sector-ink: var(--color-midnight); }
+  &[data-sector="non-profit"] { --sector-bg: var(--color-butter); --sector-ink: var(--color-midnight); }
+  &[data-sector="flexion"] { --sector-bg: var(--color-lilac); --sector-ink: var(--color-midnight); }
+
+  & > * {
+    margin: 0;
+  }
+
+  &:hover,
+  &:focus-within {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
+.trial-tile__sector {
+  align-self: flex-start;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: var(--sector-bg);
+  color: var(--sector-ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.trial-tile__title {
+  font-size: var(--step-0);
+  line-height: 1.3;
+
+  /* The whole tile is clickable; the link stays the only focus stop. */
+  & a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+
+.trial-tile__for {
+  color: var(--color-ink-subtle);
+  font-size: var(--step--1);
+}
+
+.trial-tile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--color-platinum);
+  color: var(--color-ink-subtle);
+  font-size: var(--step--1);
+}
+
+.trial-tile__code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  &::before {
+    content: '';
+    inline-size: 0.6em;
+    block-size: 0.6em;
+    border-radius: 50%;
+    border: 2px solid var(--color-pewter);
+  }
+  &[data-code="public"]::before {
+    border-color: var(--color-lapis);
+    background: var(--color-lapis);
+  }
+}
+
+.open-questions {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px dashed var(--color-pewter);
+  border-radius: var(--radius-lg);
+
+  & > * {
+    margin: 0;
+  }
+  & h3 {
+    font-size: var(--step-0);
+    color: var(--color-ink-subtle);
+  }
+  & ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-5);
+  }
+}

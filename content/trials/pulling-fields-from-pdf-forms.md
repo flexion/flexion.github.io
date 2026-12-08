@@ -3,6 +3,7 @@ title: Pulling the fields out of a PDF form
 summary: We compared ways of having a model list the fields in three government PDF forms.
 question: building-forms-without-code
 for: Flexion's own work, in Forms Lab
+sector: flexion
 period: 2026-04
 code: public
 projects: [forms]

@@ -1,6 +1,7 @@
 ---
 question: How far can OCR and AI models get with real uploads, like scans and photos?
 summary: People send in what they have, such as a phone photo of a crumpled form or a page written by hand. We've tried reading both.
+answer: It depends on the paper. We tested several tools each time, and chose a different one for tax forms than for handwritten Nepali.
 order: 1
 projects: [document-extractor]
 ---

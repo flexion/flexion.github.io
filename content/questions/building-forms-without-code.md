@@ -1,6 +1,7 @@
 ---
 question: Can program staff build an accessible web form without writing code?
 summary: Forms Platform lets staff put a web form together in the browser from interface patterns that have already been tested.
+answer: A model can give staff a first draft of a form, but it misses fields, so a person still has to check it.
 order: 2
 projects: [forms]
 ---

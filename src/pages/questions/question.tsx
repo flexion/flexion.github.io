@@ -33,6 +33,11 @@ export function QuestionPage({
           </p>
           <h1>{q.question}</h1>
           <p class="lab-item__summary">{q.summary}</p>
+          {q.answer ? (
+            <p class="question-panel__answer">
+              <strong>So far:</strong> {q.answer}
+            </p>
+          ) : null}
         </header>
         {question.body ? (
           <section aria-labelledby="so-far-heading">

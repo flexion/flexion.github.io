@@ -1,5 +1,5 @@
 import { Layout } from '../design/common/layout'
-import { trialMeta } from '../design/components/item-card'
+import { QuestionPanel, OpenQuestions } from '../design/components/question-panel'
 import { url } from '../build/config'
 import type { Question } from '../labs/questions'
 import { trialsFor, type Trial } from '../labs/trials'
@@ -42,6 +42,8 @@ export function Home({
   labs: Labs
   config: SiteConfig
 }) {
+  const asked = questions.filter((q) => trialsFor(q.slug, trials).length > 0)
+  const open = questions.filter((q) => trialsFor(q.slug, trials).length === 0)
   return (
     <Layout title={null} config={config}>
       <section class="home-hero">
@@ -55,30 +57,12 @@ export function Home({
 
       <section class="home-trials" aria-labelledby="questions-heading">
         <h2 id="questions-heading">Questions, and what we tried</h2>
-        <ol class="home-trials__questions">
-          {questions.map((q) => {
-            const tried = trialsFor(q.slug, trials)
-            return (
-              <li class="home-trials__question">
-                <h3>
-                  <a href={url(`/questions/${q.slug}/`, config.basePath)}>{q.data.question}</a>
-                </h3>
-                {tried.length > 0 ? (
-                  <ul class="home-trials__list">
-                    {tried.map((t) => (
-                      <li>
-                        <a href={url(`/trials/${t.slug}/`, config.basePath)}>{t.data.title}</a>
-                        <span class="home-trials__meta">{trialMeta(t.data)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p class="home-trials__none">No trials written up yet. See the question for related work.</p>
-                )}
-              </li>
-            )
-          })}
-        </ol>
+        <div class="home-trials__panels">
+          {asked.map((q, i) => (
+            <QuestionPanel question={q} trials={trialsFor(q.slug, trials)} number={i + 1} basePath={config.basePath} />
+          ))}
+        </div>
+        <OpenQuestions questions={open} basePath={config.basePath} />
       </section>
 
       <section class="home-also" aria-labelledby="also-heading">

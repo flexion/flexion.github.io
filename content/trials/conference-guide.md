@@ -3,6 +3,7 @@ title: An AI guide for a library conference
 summary: A web guide that answers attendees' questions from the conference's own documents, built with Living Popups.
 question: answering-from-event-documents
 for: Living Popups, for the California Library Association's annual conference
+sector: non-profit
 code: not-public
 order: 3
 links:

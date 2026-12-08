@@ -14,11 +14,22 @@ export const CODE_LABELS: Record<CodeState, string> = {
   'not-public': 'Not public',
 }
 
+export const SECTORS = ['agency', 'non-profit', 'flexion'] as const
+export type Sector = (typeof SECTORS)[number]
+
+// Who a trial was for, as a kind: shown as a tag so the mix is visible at a glance.
+export const SECTOR_LABELS: Record<Sector, string> = {
+  agency: 'Government agency',
+  'non-profit': 'Non-profit',
+  flexion: 'Flexion',
+}
+
 export type Trial = {
   title: string
   summary: string
   question: string // question slug
   partner: string // who it was for, in plain words
+  sector: Sector
   length?: string // "Three weeks"
   period?: Period
   code: CodeState
@@ -46,6 +57,7 @@ export const parseTrial = (f: Fields): Trial => ({
   summary: f.string('summary'),
   question: f.string('question'),
   partner: f.string('for'),
+  sector: f.oneOf('sector', SECTORS),
   length: f.optionalString('length'),
   period: parsePeriod(f, 'period'),
   code: f.oneOf('code', CODE_STATES),

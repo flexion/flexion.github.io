@@ -24,6 +24,7 @@ describe('loadTrials', () => {
       summary: 'What we tried.',
       question: 'q',
       partner: 'A non-profit',
+      sector: 'non-profit',
       length: 'Three weeks',
       period: undefined,
       code: 'not-public',

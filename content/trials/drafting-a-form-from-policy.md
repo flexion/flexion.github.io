@@ -3,6 +3,7 @@ title: Drafting a SNAP application from policy text
 summary: We asked a model to draft a benefits application from Wisconsin's policy text alone, with no PDF to start from.
 question: building-forms-without-code
 for: Flexion's own work, in Forms Lab
+sector: flexion
 period: 2026-04
 code: public
 projects: [forms]

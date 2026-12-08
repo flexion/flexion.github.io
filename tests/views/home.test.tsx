@@ -64,6 +64,7 @@ const trials: CollectionItem<Trial>[] = [
       summary: 'We read handwritten pages.',
       question: 'ai',
       partner: 'A non-profit',
+      sector: 'non-profit',
       length: 'Three weeks',
       code: 'not-public',
       projects: [],
@@ -84,17 +85,21 @@ describe('Home', () => {
     expect(html).toContain('We build software for government agencies and non-profits.')
   })
 
-  test('lists the questions in order, each with its trials and what we know about them', async () => {
+  test('shows each question that has trials as a panel, then the rest as a list', async () => {
     const html = await render()
     expect(html).toMatch(/<h2[^>]*>Questions, and what we tried<\/h2>/)
-    const a = html.indexOf('href="/questions/reaching-people/"')
     const b = html.indexOf('href="/questions/ai/"')
-    expect(a).toBeGreaterThan(-1)
-    expect(b).toBeGreaterThan(a)
+    expect(b).toBeGreaterThan(-1)
     const trial = html.indexOf('href="/trials/handwriting/"')
     expect(trial).toBeGreaterThan(b)
-    expect(html).toContain('A non-profit · Three weeks · Code: not public')
-    expect(html).toContain('No trials written up yet.')
+    // The question with a trial gets a panel; the one without is listed after.
+    expect(html).toContain('class="question-panel"')
+    expect(html).toContain('data-sector="non-profit"')
+    expect(html).toContain('For A non-profit')
+    expect(html).toContain('Code: not public')
+    const open = html.indexOf('Also asking, no trials yet')
+    expect(open).toBeGreaterThan(trial)
+    expect(html.indexOf('href="/questions/reaching-people/"', open)).toBeGreaterThan(open)
   })
 
   test('links to projects and notes without listing them', async () => {

@@ -3,6 +3,7 @@ title: Scoring handwritten stories in English and Nepali
 summary: We read students' handwritten stories and scored them against Canopy Nepal's rubric, in a three-week proof of concept.
 question: reading-real-uploads
 for: Canopy Nepal, a non-profit
+sector: non-profit
 length: Three weeks
 code: not-public
 order: 2

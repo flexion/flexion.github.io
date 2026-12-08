@@ -3,6 +3,7 @@ title: Reading tax forms and discharge papers from photos
 summary: We compared four OCR tools on W-2s, 1099s and DD214s, from clean PDFs to photos of crumpled paper.
 question: reading-real-uploads
 for: GSA's Public Benefits Studio
+sector: agency
 period:
   from: 2025-03
   to: 2025-05

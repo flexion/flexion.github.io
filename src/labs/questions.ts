@@ -7,6 +7,7 @@ import type { Labs } from './model'
 export type Question = {
   question: string // the question, in plain words
   summary: string // why it matters to us, one or two sentences
+  answer?: string // v-trials: what we can say so far, one or two plain sentences
   order: number
   projects: string[] // project slugs
   notes: string[] // note slugs
@@ -15,6 +16,7 @@ export type Question = {
 export const parseQuestion = (f: Fields): Question => ({
   question: f.string('question'),
   summary: f.string('summary'),
+  answer: f.optionalString('answer'),
   order: f.number('order', 999),
   projects: f.stringList('projects'),
   notes: f.stringList('notes'),

@@ -20,6 +20,7 @@ import { StageTagExamples } from '../design/components/stage-tag/examples'
 import { ItemCardExamples } from '../design/components/item-card/examples'
 import { FeedExamples } from '../design/components/feed/examples'
 import { QuestionCardExamples } from '../design/components/question-card/examples'
+import { QuestionPanelExamples } from '../design/components/question-panel/examples'
 
 declare module 'hono/jsx' {
   namespace JSX {
@@ -96,6 +97,7 @@ export function DesignSystem({ config }: { config: SiteConfig }) {
           <ItemCardExamples />
           <FeedExamples />
           <QuestionCardExamples />
+          <QuestionPanelExamples />
         </div>
       </div>
     </Layout>

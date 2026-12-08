@@ -3,6 +3,7 @@ title: Lesson supports that teachers approve
 summary: A prototype for TeachRock in which AI suggests ways to adapt a lesson, and the teacher approves each one.
 question: adapting-lessons-without-student-data
 for: TeachRock, a non-profit
+sector: non-profit
 length: A few weeks
 code: not-public
 order: 4
